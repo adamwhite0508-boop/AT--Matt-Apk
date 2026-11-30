@@ -1,66 +1,128 @@
 use eframe::egui;
+use std::time::{Duration, Instant};
 
-#[derive(Default)]
-pub struct MyApp {
-    icon: Option<egui::TextureHandle>,
+#[derive(Clone)]
+struct Msg {
     name: String,
-    msg: String,
+    text: String,
 }
 
-fn load_image(cc: &eframe::CreationContext<'_>, bytes: &[u8], name: &str) -> Option<egui::TextureHandle> {
-    if let Ok(img) = image::load_from_memory(bytes) {
-        let size = [img.width() as usize, img.height() as usize];
-        let rgba = img.to_rgba8();
-        let color_image = egui::ColorImage::from_rgba_unmultiplied(size, rgba.as_flat_samples().as_slice());
-        return Some(cc.egui_ctx.load_texture(name, color_image, Default::default()));
-    }
-    None
+#[derive(Default)]
+struct MyApp {
+    my_name: String,
+    input: String,
+    messages: Vec<Msg>,
+    name_done: bool,
+    selected_chat: String,
 }
 
 impl MyApp {
-    pub fn new(cc: &eframe::CreationContext<'_>) -> Self {
-        Self {
-            icon: load_image(cc, include_bytes!("../assets/icon.png"), "icon"),
-            ..Default::default()
+    fn bot_reply(&mut self, text: &str) -> String {
+        let t = text.to_lowercase();
+        if t.contains("poster") {
+            "Poster Ready Hai Malik! Kal subah bhej dunga.".to_string()
+        } else if t.contains("hello") || t.contains("hi") || t.contains("ka haal") {
+            "Haan Malik! Ka haal ba? Sab badhiya?".to_string()
+        } else if t.contains("guard") {
+            "Guard ON Hai. Sab Secure Hai. Tension mat lo.".to_string()
+        } else if t.contains("festival") {
+            "Happy Festival! Poster bana du kya?".to_string()
+        } else {
+            "Samajh gaya Malik. Mai AT BRAIN hu, tumhari madad ke liye.".to_string()
         }
     }
 }
 
 impl eframe::App for MyApp {
     fn update(&mut self, ctx: &egui::Context, _frame: &mut eframe::Frame) {
+        // WhatsApp jaisa Hara Rang
+        let green = egui::Color32::from_rgb(7, 94, 84);
+        let light_green = egui::Color32::from_rgb(220, 248, 198);
+
         egui::CentralPanel::default().show(ctx, |ui| {
-            // Scroll - taaki neeche wala button kate nahi
-            egui::ScrollArea::vertical().show(ui, |ui| {
-                ui.add_space(20.0);
-                ui.vertical_centered(|ui| {
-                    ui.heading("AT World Matter");
-                    ui.label("WASM + RAKSHAK + SECURE");
-                    ui.add_space(10.0);
-
-                    if let Some(tex) = &self.icon {
-                        let size = tex.size_vec2();
-                        let max_w = 170.0;
-                        let scale = max_w / size.x;
-                        let show_size = egui::vec2(max_w, size.y * scale);
-                        ui.add(egui::Image::new((tex.id(), show_size)));
-                    } else {
-                        ui.label("Icon load nahi hua");
-                    }
-
-                    ui.add_space(15.0);
-                    ui.label("Apna Naam Likho:");
-                    ui.text_edit_singleline(&mut self.name);
-                    if ui.button("Welcome Click").clicked() {
-                        self.msg = format!("Welcome {} Ji!", self.name);
-                    }
-                    ui.colored_label(egui::Color32::GREEN, &self.msg);
-                    ui.add_space(10.0);
-
-                    if ui.button("🧠 AT BRAIN").clicked() { self.msg = "AT BRAIN: Haan Malik! Ka haal ba?".to_string(); }
-                    if ui.button("🖼️ Poster").clicked() { self.msg = "Poster Ready!".to_string(); }
-                    if ui.button("🛡️ Guard Check").clicked() { self.msg = "✅ Guard ON - Sab Sahi Hai".to_string(); }
-                    if ui.button("🎉 Festival").clicked() { self.msg = "Happy Festival Poster Ready!".to_string(); }
+            // ===== UPAR HARA HEADER =====
+            egui::TopBottomPanel::top("header").show_inside(ui, |ui| {
+                ui.horizontal(|ui| {
+                    ui.label(egui::RichText::new("  AT World Matter").size(22.0).strong().color(egui::Color32::WHITE));
                 });
+            });
+
+            // ===== STEP 1 - NAAM DALO =====
+            if !self.name_done {
+                ui.add_space(40.0);
+                ui.vertical_centered(|ui| {
+                    ui.label(egui::RichText::new("AT World Matter me Swagat Hai").size(20.0).strong());
+                    ui.add_space(10.0);
+                    ui.label("Apna Naam Likho:");
+                    ui.add_space(8.0);
+                });
+                ui.text_edit_singleline(&mut self.my_name);
+                ui.add_space(12.0);
+                if ui.button("Chat Shuru Karo").clicked() {
+                    if !self.my_name.trim().is_empty() {
+                        self.name_done = true;
+                        self.messages.push(Msg { name: "AT BRAIN".to_string(), text: format!("Namaste {}! Mai AT BRAIN hu. Poster chahiye to 'Poster' likho.", self.my_name) });
+                    }
+                }
+                return;
+            }
+
+            // ===== STEP 2 - CHAT LIST (WhatsApp jaisi) =====
+            if self.selected_chat.is_empty() {
+                ui.add_space(10.0);
+                ui.label(egui::RichText::new("Chats").size(18.0).strong());
+                ui.separator();
+
+                let chats = vec![
+                    ("AT BRAIN", "Haan Malik! Ka haal ba?"),
+                    ("Poster Wala", "Poster Ready Hai"),
+                    ("Guard Check", "Sab Secure Hai"),
+                    ("Festival Wala", "Happy Festival!"),
+                ];
+
+                for (name, last) in chats {
+                    if ui.button(format!("{} \n{}", name, last)).clicked() {
+                        self.selected_chat = name.to_string();
+                    }
+                    ui.separator();
+                }
+                ui.add_space(15.0);
+                ui.label(format!("Login: {}", self.my_name));
+                return;
+            }
+
+            // ===== STEP 3 - ANDAR CHAT KHUL GAYA =====
+            ui.horizontal(|ui| {
+                if ui.button("< Back").clicked() {
+                    self.selected_chat.clear();
+                }
+                ui.label(egui::RichText::new(format!("  {}", self.selected_chat)).size(19.0).strong());
+            });
+            ui.separator();
+
+            egui::ScrollArea::vertical().auto_shrink([false, false]).show(ui, |ui| {
+                for m in &self.messages {
+                    let is_me = m.name == self.my_name;
+                    ui.horizontal(|ui| {
+                        if is_me { ui.add_space(80.0); }
+                        let txt = format!("{}: {}", m.name, m.text);
+                        ui.label(egui::RichText::new(txt).size(16.0));
+                    });
+                    ui.add_space(6.0);
+                }
+            });
+
+            ui.add_space(8.0);
+            ui.horizontal(|ui| {
+                ui.text_edit_singleline(&mut self.input);
+                if ui.button("Bhejo").clicked() && !self.input.trim().is_empty() {
+                    let user_text = self.input.clone();
+                    self.messages.push(Msg { name: self.my_name.clone(), text: user_text.clone() });
+                    self.input.clear();
+                    let reply = self.bot_reply(&user_text);
+                    let chat_name = self.selected_chat.clone();
+                    self.messages.push(Msg { name: chat_name, text: reply });
+                }
             });
         });
     }
@@ -68,24 +130,7 @@ impl eframe::App for MyApp {
 
 #[cfg(target_os = "android")]
 #[no_mangle]
-pub fn android_main(app: android_activity::AndroidApp) {
-    let options = eframe::NativeOptions {
-        android_app: Some(app),
-        ..Default::default()
-    };
-    let _ = eframe::run_native(
-        "AT World Matter",
-        options,
-        Box::new(|cc| Ok(Box::new(MyApp::new(cc)))),
-    );
-}
-
-#[cfg(not(target_os = "android"))]
-fn main() {
+pub fn android_main(app: eframe::epoxy::AndroidApp) {
     let options = eframe::NativeOptions::default();
-    let _ = eframe::run_native(
-        "AT World Matter",
-        options,
-        Box::new(|cc| Ok(Box::new(MyApp::new(cc)))),
-    );
+    eframe::run_native("AT World Matter", options, Box::new(|_| Ok(Box::new(MyApp::default())))).unwrap();
 }
