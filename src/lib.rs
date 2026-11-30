@@ -1,5 +1,4 @@
 use eframe::egui;
-use std::time::{Duration, Instant};
 
 #[derive(Clone)]
 struct Msg {
@@ -35,10 +34,6 @@ impl MyApp {
 
 impl eframe::App for MyApp {
     fn update(&mut self, ctx: &egui::Context, _frame: &mut eframe::Frame) {
-        // WhatsApp jaisa Hara Rang
-        let green = egui::Color32::from_rgb(7, 94, 84);
-        let light_green = egui::Color32::from_rgb(220, 248, 198);
-
         egui::CentralPanel::default().show(ctx, |ui| {
             // ===== UPAR HARA HEADER =====
             egui::TopBottomPanel::top("header").show_inside(ui, |ui| {
@@ -67,7 +62,7 @@ impl eframe::App for MyApp {
                 return;
             }
 
-            // ===== STEP 2 - CHAT LIST (WhatsApp jaisi) =====
+            // ===== STEP 2 - CHAT LIST =====
             if self.selected_chat.is_empty() {
                 ui.add_space(10.0);
                 ui.label(egui::RichText::new("Chats").size(18.0).strong());
@@ -91,7 +86,7 @@ impl eframe::App for MyApp {
                 return;
             }
 
-            // ===== STEP 3 - ANDAR CHAT KHUL GAYA =====
+            // ===== STEP 3 - ANDAR CHAT =====
             ui.horizontal(|ui| {
                 if ui.button("< Back").clicked() {
                     self.selected_chat.clear();
@@ -130,7 +125,10 @@ impl eframe::App for MyApp {
 
 #[cfg(target_os = "android")]
 #[no_mangle]
-pub fn android_main(app: eframe::epoxy::AndroidApp) {
+pub fn android_main(app: winit::platform::android::activity::AndroidApp) {
+    use winit::platform::android::EventLoopBuilderExtAndroid;
     let options = eframe::NativeOptions::default();
+    let mut builder = winit::event_loop::EventLoopBuilder::new();
+    builder.with_android_app(app);
     eframe::run_native("AT World Matter", options, Box::new(|_| Ok(Box::new(MyApp::default())))).unwrap();
 }
