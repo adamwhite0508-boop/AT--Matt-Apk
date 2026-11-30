@@ -22,7 +22,7 @@ jobs:
       - name: Install cargo-apk
         run: cargo install cargo-apk --version 0.9.3 --locked
       - name: Build APK
-        run: cargo apk build --release
+        run: cargo apk build
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
