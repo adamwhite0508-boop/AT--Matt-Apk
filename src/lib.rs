@@ -123,12 +123,26 @@ impl eframe::App for MyApp {
     }
 }
 
+// ===== ANDROID KE LIYE - FIXED =====
 #[cfg(target_os = "android")]
 #[no_mangle]
 pub fn android_main(app: winit::platform::android::activity::AndroidApp) {
-    use winit::platform::android::EventLoopBuilderExtAndroid;
+    let mut options = eframe::NativeOptions::default();
+    options.android_app = Some(app);
+    let _ = eframe::run_native(
+        "AT World Matter",
+        options,
+        Box::new(|_| Ok(Box::new(MyApp::default()))),
+    );
+}
+
+// ===== COMPUTER / DESKTOP KE LIYE =====
+#[cfg(not(target_os = "android"))]
+fn main() {
     let options = eframe::NativeOptions::default();
-    let mut builder = winit::event_loop::EventLoopBuilder::new();
-    builder.with_android_app(app);
-    eframe::run_native("AT World Matter", options, Box::new(|_| Ok(Box::new(MyApp::default())))).unwrap();
+    let _ = eframe::run_native(
+        "AT World Matter",
+        options,
+        Box::new(|_| Ok(Box::new(MyApp::default()))),
+    );
 }
