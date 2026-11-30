@@ -1,37 +1,27 @@
 name: Build APK
-
 on:
   push:
     branches: [ "main" ]
-  pull_request:
-    branches: [ "main" ]
-
 jobs:
   build:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-
       - name: Setup Java
         uses: actions/setup-java@v4
         with:
           distribution: 'temurin'
           java-version: '17'
-
+      - name: Setup Android SDK
+        uses: android-actions/setup-android@v3
       - name: Setup Rust
         uses: dtolnay/rust-toolchain@stable
         with:
           targets: aarch64-linux-android
-
       - name: Install cargo-apk
         run: cargo install cargo-apk --version 0.9.3 --locked
-
       - name: Build APK
-        run: cargo apk build 
-
-      - name: Find APK
-        run: find target -name "*.apk" -type f
-
+        run: cargo apk build --release
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
