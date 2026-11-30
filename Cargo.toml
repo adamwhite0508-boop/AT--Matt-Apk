@@ -20,8 +20,8 @@ android-activity = { version = "0.6", features = ["native-activity"] }
 package = "com.atmattapk.app"
 label = "AT World Matter"
 apk_name = "AT World Matter"
+icon = "assets/icon.png"
 resources = "res"
-assets = "assets"
 
 [package.metadata.android.sdk]
 min_sdk_version = 21
