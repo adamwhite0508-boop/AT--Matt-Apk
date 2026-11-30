@@ -1,5 +1,4 @@
 use eframe::egui;
-use std::sync::OnceLock;
 
 #[derive(Clone, PartialEq)]
 enum Tab { Chats, Updates, Ads, Calls, Contacts }
@@ -18,34 +17,6 @@ struct MyApp {
 }
 
 impl Default for Tab { fn default() -> Self { Tab::Chats } }
-
-// Phone ka Contact List kholne ke liye
-static ANDROID_APP: OnceLock<winit::platform::android::activity::AndroidApp> = OnceLock::new();
-
-fn open_phone_contacts() {
-    #[cfg(target_os = "android")]
-    {
-        if let Some(app) = ANDROID_APP.get() {
-            // Android ka system Contact Picker kholo
-            // ACTION_PICK -> ContactsContract.Contacts.CONTENT_URI
-            let vm = unsafe { jni::JavaVM::from_raw(app.vm_ptr() as *mut _) }.unwrap();
-            let mut env = vm.attach_current_thread().unwrap();
-            let activity = unsafe { jni::objects::JObject::from_raw(app.activity_as_ptr() as *mut _) };
-            
-            let intent_class = env.find_class("android/content/Intent").unwrap();
-            let intent = env.new_object(intent_class, "(Ljava/lang/String;Landroid/net/Uri;)V", &[
-                jni::objects::JValue::Object(&env.new_string("android.intent.action.PICK").unwrap().into()),
-                jni::objects::JValue::Object(&env.call_static_method("android/provider/ContactsContract$Contacts", "getContentUri", "()Landroid/net/Uri;", &[]).unwrap().l().unwrap()),
-            ]).unwrap();
-            
-            let _ = env.call_method(activity, "startActivity", "(Landroid/content/Intent;)V", &[jni::objects::JValue::Object(&intent)]);
-        }
-    }
-    #[cfg(not(target_os = "android"))]
-    {
-        // Computer me test karne pe kuch nahi hoga
-    }
-}
 
 impl MyApp {
     fn bot_reply(&mut self, text: &str) -> String {
@@ -113,7 +84,7 @@ impl eframe::App for MyApp {
                 if ui.button("Chat Shuru Karo").clicked() {
                     if !self.my_name.trim().is_empty() {
                         self.name_done = true;
-                        self.messages.push(Msg { name: "AT BRAIN".to_string(), text: format!("Namaste {}! Mai AT BRAIN hu.", self.my_name) });
+                        self.messages.push(Msg { name: "AT BRAIN".to_string(), text: format!("Namaste {}! Mai AT BRAIN hu. Poster chahiye to 'Poster' likho.", self.my_name) });
                     }
                 }
                 return;
@@ -137,7 +108,7 @@ impl eframe::App for MyApp {
                     ui.add_space(10.0);
                     ui.label(egui::RichText::new("Chats").size(18.0).strong());
                     ui.separator();
-                    for (name, last) in vec![("AT BRAIN","Haan Malik! Ka haal ba?"),("Poster Wala","Poster Ready Hai")] {
+                    for (name, last) in vec![("AT BRAIN","Haan Malik! Ka haal ba?"),("Poster Wala","Poster Ready Hai"),("Guard Check","Sab Secure Hai"),("Festival Wala","Happy Festival!")] {
                         if ui.button(format!("{} \n{}", name, last)).clicked() { self.selected_chat = name.to_string(); }
                         ui.separator();
                     }
@@ -147,34 +118,38 @@ impl eframe::App for MyApp {
                     ui.label(egui::RichText::new("Updates").size(18.0).strong());
                     ui.separator();
                     ui.label("📸 AT BRAIN ka Status: Naya Poster Aa Gaya!");
+                    ui.add_space(10.0);
+                    ui.label("📸 Festival Wala Status: Happy Festival!");
+                    ui.add_space(10.0);
+                    ui.label("📸 Poster Wala Status: Kal ka Poster Ready Hai");
                 },
                 Tab::Ads => {
                     ui.add_space(10.0);
                     ui.label(egui::RichText::new("Ads").size(18.0).strong());
                     ui.separator();
                     ui.label("📢 AD: AT World Matter - Best Poster Yahi Milega!");
+                    ui.add_space(10.0);
+                    ui.label("📢 AD: Festival Offer - 50% Off Poster Pe");
                 },
                 Tab::Calls => {
                     ui.add_space(10.0);
                     ui.label(egui::RichText::new("Calls").size(18.0).strong());
                     ui.separator();
                     ui.label("📞 AT BRAIN - Aaj, Missed Call");
+                    ui.add_space(8.0);
+                    ui.label("📞 Poster Wala - Kal, Outgoing Call");
+                    ui.add_space(8.0);
+                    ui.label("📞 Guard Check - Kal, Incoming Call");
                 },
                 Tab::Contacts => {
                     ui.add_space(10.0);
                     ui.label(egui::RichText::new("Contacts").size(18.0).strong());
                     ui.separator();
-                    ui.label("Phone ke contacts se select karo, jaise WhatsApp me hota hai.");
-                    ui.add_space(15.0);
-                    // YE BUTTON DABATE HI PHONE KA CONTACT LIST KHULEGA
-                    if ui.button("📱 Phone Contacts Kholo").clicked() {
-                        open_phone_contacts();
+                    for name in vec!["AT BRAIN","Poster Wala","Guard Check","Festival Wala","AT World Matter Office"] {
+                        ui.label(egui::RichText::new(format!("👤 {}", name)).size(17.0).strong());
+                        if ui.button(format!("Chat karo - {}", name)).clicked() { self.selected_chat = name.to_string(); }
+                        ui.separator();
                     }
-                    ui.add_space(10.0);
-                    ui.label("Yahan se kisi ka bhi number select karo, wo chat me aa jayega.");
-                    ui.add_space(10.0);
-                    // Jaldi ke liye purane chats
-                    if ui.button("AT BRAIN se Chat Karo").clicked() { self.selected_chat = "AT BRAIN".to_string(); }
                 },
             }
         });
@@ -184,7 +159,6 @@ impl eframe::App for MyApp {
 #[cfg(target_os = "android")]
 #[no_mangle]
 pub fn android_main(app: winit::platform::android::activity::AndroidApp) {
-    let _ = ANDROID_APP.set(app.clone());
     let mut options = eframe::NativeOptions::default();
     options.android_app = Some(app);
     let _ = eframe::run_native("AT World Matter", options, Box::new(|_| Ok(Box::new(MyApp::default()))));
