@@ -1,6 +1,6 @@
 name: Build APK
 
-"on":
+on:
   push:
     branches: [ "main" ]
   pull_request:
@@ -12,23 +12,25 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      - name: Setup Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '17'
+
+      - name: Setup Android SDK
+        uses: android-actions/setup-android@v3
+
       - name: Setup Rust
         uses: dtolnay/rust-toolchain@stable
         with:
           targets: aarch64-linux-android
 
-      - name: Install Android NDK
-        run: |
-          export PATH=$PATH:$ANDROID_SDK_ROOT/cmdline-tools/latest/bin
-          yes | sdkmanager --licenses
-          sdkmanager "ndk;26.1.10909125" "platforms;android-30" "build-tools;30.0.3"
-          echo "ANDROID_NDK_HOME=$ANDROID_SDK_ROOT/ndk/26.1.10909125" >> $GITHUB_ENV
-
       - name: Install cargo-apk
-        run: cargo install cargo-apk
+        run: cargo install cargo-apk --version 0.9.3 --locked
 
       - name: Build APK
-        run: cargo apk build
+        run: cargo apk build --release
 
       - name: Find APK
         run: find target -name "*.apk" -type f
@@ -36,5 +38,5 @@ jobs:
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
-          name: app-debug.apk
+          name: app-release.apk
           path: "**/*.apk"
