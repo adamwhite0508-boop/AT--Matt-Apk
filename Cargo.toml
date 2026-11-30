@@ -8,7 +8,7 @@ name = "at_world_matter"
 crate-type = ["cdylib", "rlib"]
 
 [dependencies]
-eframe = "0.31"
+eframe = "0.32"
 serde = { version = "1.0", features = ["derive"] }
 winit = { version = "0.30", features = ["android-native-activity"] }
 egui = "0.31"
