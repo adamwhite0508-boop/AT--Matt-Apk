@@ -45,6 +45,24 @@ impl MyApp {
 
 impl eframe::App for MyApp {
     fn update(&mut self, ctx: &egui::Context, _frame: &mut eframe::Frame) {
+        // ===== 1. ANDROID BACK BUTTON FIX =====
+        if ctx.input(|i| i.key_pressed(egui::Key::Escape)) {
+            if !self.selected_chat.is_empty() {
+                self.selected_chat.clear();
+            } else if self.screen == Screen::Settings {
+                self.screen = Screen::Main;
+            } else if self.tab != Tab::Chats {
+                self.tab = Tab::Chats;
+            }
+        }
+
+        // ===== 2. OCEAN BLUE BACKGROUND =====
+        let mut visuals = egui::Visuals::dark();
+        visuals.panel_fill = egui::Color32::from_rgb(0, 119, 182);
+        visuals.window_fill = egui::Color32::from_rgb(0, 119, 182);
+        visuals.override_text_color = Some(egui::Color32::WHITE);
+        ctx.set_visuals(visuals);
+
         // ===== LOGIN SCREEN =====
         if self.screen == Screen::Login {
             egui::CentralPanel::default().show(ctx, |ui| {
@@ -54,14 +72,14 @@ impl eframe::App for MyApp {
                         ui.label(egui::RichText::new(" AT ").size(48.0).strong().color(egui::Color32::BLACK));
                     });
                     ui.add_space(10.0);
-                    ui.label(egui::RichText::new("AT World Matter").size(24.0).strong());
-                    ui.label("Poster | Festival | Guard | Chat");
+                    ui.label(egui::RichText::new("AT World Matter").size(24.0).strong().color(egui::Color32::WHITE));
+                    ui.label(egui::RichText::new("Poster | Festival | Guard | Chat").color(egui::Color32::WHITE));
                 });
                 ui.add_space(25.0);
-                ui.label("Mobile Number:");
+                ui.label(egui::RichText::new("Mobile Number:").color(egui::Color32::WHITE));
                 ui.text_edit_singleline(&mut self.mobile);
                 ui.add_space(8.0);
-                ui.label("Apna Naam:");
+                ui.label(egui::RichText::new("Apna Naam:").color(egui::Color32::WHITE));
                 ui.text_edit_singleline(&mut self.my_name);
                 ui.add_space(15.0);
                 if ui.add_sized([ui.available_width(), 44.0], egui::Button::new("Login with Mobile")).clicked() {
@@ -72,7 +90,7 @@ impl eframe::App for MyApp {
                     self.login_done();
                 }
                 ui.add_space(10.0);
-                ui.label("Skip karne par bhi sab feature chalega.");
+                ui.label(egui::RichText::new("Skip karne par bhi sab feature chalega.").color(egui::Color32::WHITE));
             });
             return;
         }
@@ -107,10 +125,15 @@ impl eframe::App for MyApp {
             return;
         }
 
-        // ===== MAIN HEADER - Search + 3 Dot =====
+        // ===== MAIN HEADER - Back + Search + 3 Dot =====
         egui::TopBottomPanel::top("header").show(ctx, |ui| {
             ui.add_space(28.0);
             ui.horizontal(|ui| {
+                // Andar wala Back Button - Ye pakka chalega
+                if ui.button("←").clicked() {
+                    if !self.selected_chat.is_empty() { self.selected_chat.clear(); }
+                    else { self.tab = Tab::Chats; }
+                }
                 egui::Frame::new().fill(egui::Color32::from_rgb(255, 193, 7)).corner_radius(8.0).show(ui, |ui| {
                     ui.label(egui::RichText::new(" AT ").size(24.0).strong().color(egui::Color32::BLACK));
                 });
@@ -187,13 +210,21 @@ impl eframe::App for MyApp {
             }
             match self.tab {
                 Tab::Chats => {
-                    egui::Frame::new().fill(egui::Color32::from_rgb(255, 193, 7)).corner_radius(12.0).show(ui, |ui| {
-                        ui.add_space(8.0);
+                    // ===== FESTIVAL POSTER BANNER =====
+                    egui::Frame::new().fill(egui::Color32::from_rgb(255, 193, 7)).corner_radius(14.0).show(ui, |ui| {
+                        ui.add_space(10.0);
                         ui.vertical_centered(|ui| {
-                            ui.label(egui::RichText::new("FESTIVAL OFFER - 50% OFF").size(18.0).strong().color(egui::Color32::BLACK));
-                            ui.label(egui::RichText::new("Best Poster Yahi Milega - Order Karo!").size(14.0).color(egui::Color32::BLACK));
+                            ui.label(egui::RichText::new("🎉 FESTIVAL DHAMAKA 🎉").size(20.0).strong().color(egui::Color32::BLACK));
+                            ui.label(egui::RichText::new("50% OFF - Sabse Best Poster").size(16.0).strong().color(egui::Color32::BLACK));
+                            ui.label(egui::RichText::new("AT World Matter - Order Karo Abhi!").size(13.0).color(egui::Color32::BLACK));
                         });
                         ui.add_space(8.0);
+                        ui.vertical_centered(|ui| {
+                            if ui.add_sized([180.0, 36.0], egui::Button::new("Poster Banwao 👆")).clicked() {
+                                self.tab = Tab::Ads;
+                            }
+                        });
+                        ui.add_space(10.0);
                     });
                     ui.add_space(10.0);
                     ui.label(egui::RichText::new("Chats").size(18.0).strong());
@@ -215,11 +246,17 @@ impl eframe::App for MyApp {
                 },
                 Tab::Ads => {
                     ui.add_space(10.0);
-                    ui.label(egui::RichText::new("Ads").size(18.0).strong());
+                    ui.label(egui::RichText::new("Poster / Ads").size(20.0).strong().color(egui::Color32::WHITE));
                     ui.separator();
-                    ui.label("AD: AT World Matter - Best Poster Yahi Milega!");
-                    ui.add_space(10.0);
-                    ui.label("AD: Festival Offer - 50% Off Poster Pe");
+                    egui::Frame::new().fill(egui::Color32::WHITE).corner_radius(12.0).show(ui, |ui| {
+                        ui.add_space(10.0);
+                        ui.vertical_centered(|ui| {
+                            ui.label(egui::RichText::new("AT POSTER").size(22.0).strong().color(egui::Color32::BLACK));
+                            ui.label(egui::RichText::new("Festival Offer - 50% OFF").size(16.0).color(egui::Color32::BLACK));
+                            ui.label(egui::RichText::new("Price: ₹99 Only").size(16.0).strong().color(egui::Color32::from_rgb(0, 119, 182)));
+                        });
+                        ui.add_space(10.0);
+                    });
                 },
                 Tab::Calls => {
                     ui.add_space(10.0);
