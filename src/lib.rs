@@ -34,22 +34,24 @@ impl MyApp {
 
 impl eframe::App for MyApp {
     fn update(&mut self, ctx: &egui::Context, _frame: &mut eframe::Frame) {
-        // ===== UPAR KA HEADER - AB ALAG HAI =====
+        // ===== UPAR HEADER - STATUS BAR SE BACHANE KE LIYE JYADA GAP =====
         egui::TopBottomPanel::top("header").show(ctx, |ui| {
-            ui.add_space(12.0);
+            ui.add_space(28.0);
             ui.horizontal(|ui| {
                 ui.label(egui::RichText::new("  AT World Matter").size(22.0).strong().color(egui::Color32::WHITE));
             });
-            ui.add_space(6.0);
+            ui.add_space(8.0);
         });
 
-        // ===== AGAR CHAT KHULA HAI TO NEECHE LIKHNE WALA BOX =====
+        // ===== NEECHE INPUT BAR - FIXED =====
         if self.name_done && !self.selected_chat.is_empty() {
             egui::TopBottomPanel::bottom("input_bar").show(ctx, |ui| {
-                ui.add_space(6.0);
+                ui.add_space(8.0);
                 ui.horizontal(|ui| {
-                    ui.text_edit_singleline(&mut self.input);
-                    if ui.button("Bhejo").clicked() && !self.input.trim().is_empty() {
+                    // Likhne wali jagah ko poori width do
+                    let avail = ui.available_width() - 75.0;
+                    ui.add_sized([avail, 32.0], egui::TextEdit::singleline(&mut self.input).hint_text("Yahan likho..."));
+                    if ui.add_sized([65.0, 32.0], egui::Button::new("Bhejo")).clicked() && !self.input.trim().is_empty() {
                         let user_text = self.input.clone();
                         self.messages.push(Msg { name: self.my_name.clone(), text: user_text.clone() });
                         self.input.clear();
@@ -58,12 +60,12 @@ impl eframe::App for MyApp {
                         self.messages.push(Msg { name: chat_name, text: reply });
                     }
                 });
-                ui.add_space(8.0);
+                // Neeche navigation se bachane ke liye gap
+                ui.add_space(22.0);
             });
         }
 
         egui::CentralPanel::default().show(ctx, |ui| {
-            // ===== STEP 1 - NAAM =====
             if !self.name_done {
                 ui.add_space(30.0);
                 ui.vertical_centered(|ui| {
@@ -82,8 +84,6 @@ impl eframe::App for MyApp {
                 }
                 return;
             }
-
-            // ===== STEP 2 - CHAT LIST =====
             if self.selected_chat.is_empty() {
                 ui.add_space(10.0);
                 ui.label(egui::RichText::new("Chats").size(18.0).strong());
@@ -104,18 +104,14 @@ impl eframe::App for MyApp {
                 ui.label(format!("Login: {}", self.my_name));
                 return;
             }
-
-            // ===== STEP 3 - CHAT ANDAR =====
             ui.horizontal(|ui| {
                 if ui.button("< Back").clicked() { self.selected_chat.clear(); }
                 ui.label(egui::RichText::new(format!("  {}", self.selected_chat)).size(19.0).strong());
             });
             ui.separator();
-
             egui::ScrollArea::vertical().auto_shrink([false, false]).show(ui, |ui| {
                 for m in &self.messages {
                     ui.add_space(6.0);
-                    // Wrapping fix - text ab kaatega nahi
                     ui.label(egui::RichText::new(format!("{}: {}", m.name, m.text)).size(16.0));
                     ui.add_space(4.0);
                 }
