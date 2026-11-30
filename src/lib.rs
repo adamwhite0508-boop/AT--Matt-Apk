@@ -30,9 +30,16 @@ impl MyApp {
 
 impl eframe::App for MyApp {
     fn update(&mut self, ctx: &egui::Context, _frame: &mut eframe::Frame) {
+        // ===== LOGO + HEADER =====
         egui::TopBottomPanel::top("header").show(ctx, |ui| {
-            ui.add_space(28.0);
-            ui.label(egui::RichText::new("  AT World Matter").size(22.0).strong().color(egui::Color32::WHITE));
+            ui.add_space(8.0);
+            ui.horizontal(|ui| {
+                ui.label(egui::RichText::new("  🅰️  ").size(32.0));
+                ui.vertical(|ui| {
+                    ui.label(egui::RichText::new("AT World Matter").size(22.0).strong().color(egui::Color32::WHITE));
+                    ui.label(egui::RichText::new("Poster • Festival • Guard").size(12.0).color(egui::Color32::LIGHT_GRAY));
+                });
+            });
             ui.add_space(8.0);
         });
 
@@ -74,6 +81,7 @@ impl eframe::App for MyApp {
             if !self.name_done {
                 ui.add_space(30.0);
                 ui.vertical_centered(|ui| {
+                    ui.label(egui::RichText::new("🅰️").size(50.0));
                     ui.label(egui::RichText::new("AT World Matter me Swagat Hai").size(20.0).strong());
                     ui.add_space(10.0);
                     ui.label("Apna Naam Likho:");
@@ -84,7 +92,7 @@ impl eframe::App for MyApp {
                 if ui.button("Chat Shuru Karo").clicked() {
                     if !self.my_name.trim().is_empty() {
                         self.name_done = true;
-                        self.messages.push(Msg { name: "AT BRAIN".to_string(), text: format!("Namaste {}! Mai AT BRAIN hu. Poster chahiye to 'Poster' likho.", self.my_name) });
+                        self.messages.push(Msg { name: "AT BRAIN".to_string(), text: format!("Namaste {}! Mai AT BRAIN hu.", self.my_name) });
                     }
                 }
                 return;
@@ -105,6 +113,15 @@ impl eframe::App for MyApp {
             }
             match self.tab {
                 Tab::Chats => {
+                    // ===== BANNER =====
+                    egui::Frame::new().fill(egui::Color32::from_rgb(255, 193, 7)).corner_radius(12.0).show(ui, |ui| {
+                        ui.add_space(8.0);
+                        ui.vertical_centered(|ui| {
+                            ui.label(egui::RichText::new("🎉 FESTIVAL OFFER - 50% OFF 🎉").size(18.0).strong().color(egui::Color32::BLACK));
+                            ui.label(egui::RichText::new("Best Poster Yahi Milega - Order Karo!").size(14.0).color(egui::Color32::BLACK));
+                        });
+                        ui.add_space(8.0);
+                    });
                     ui.add_space(10.0);
                     ui.label(egui::RichText::new("Chats").size(18.0).strong());
                     ui.separator();
@@ -120,8 +137,6 @@ impl eframe::App for MyApp {
                     ui.label("📸 AT BRAIN ka Status: Naya Poster Aa Gaya!");
                     ui.add_space(10.0);
                     ui.label("📸 Festival Wala Status: Happy Festival!");
-                    ui.add_space(10.0);
-                    ui.label("📸 Poster Wala Status: Kal ka Poster Ready Hai");
                 },
                 Tab::Ads => {
                     ui.add_space(10.0);
@@ -138,8 +153,6 @@ impl eframe::App for MyApp {
                     ui.label("📞 AT BRAIN - Aaj, Missed Call");
                     ui.add_space(8.0);
                     ui.label("📞 Poster Wala - Kal, Outgoing Call");
-                    ui.add_space(8.0);
-                    ui.label("📞 Guard Check - Kal, Incoming Call");
                 },
                 Tab::Contacts => {
                     ui.add_space(10.0);
