@@ -39,7 +39,7 @@ struct MyApp {
 impl Default for MyApp {
     fn default() -> Self {
         Self {
-            logged: false, my_name: "Malik".to_string(), my_number: "9876543210".to_string(), my_about: "AT World Matter se hu!".to_string(), my_photo: "👤".to_string(),
+            logged: false, my_name: "Malik".to_string(), my_number: "9876543210".to_string(), my_about: "AT World Matter se hu!".to_string(), my_photo: "M".to_string(),
             tab: Tab::Chats, filter: ChatFilter::All,
             contacts: vec![
                 Contact{name:"Rahul".to_string(), number:"9876543210".to_string(), about:"Busy hu".to_string(), last_msg:"Hii Malik, kya haal hai?".to_string(), last_time:"5:30 PM".to_string(), unread:2, muted:false, blocked:false, archived:false},
@@ -55,7 +55,7 @@ impl Default for MyApp {
             ],
             statuses: vec![
                 StatusItem{name:"Rahul".to_string(), text:"Aaj maza aa gaya!".to_string(), time:"10 min pehle".to_string(), photo:"".to_string()},
-                StatusItem{name:"Priya".to_string(), text:"New photo".to_string(), time:"1 ghanta pehle".to_string(), photo:"📷".to_string()},
+                StatusItem{name:"Priya".to_string(), text:"New photo".to_string(), time:"1 ghanta pehle".to_string(), photo:"[Photo]".to_string()},
                 StatusItem{name:"Aman".to_string(), text:"Kanpur me ghoom rahe hai".to_string(), time:"2 ghante pehle".to_string(), photo:"".to_string()},
             ],
             calls: vec![
@@ -133,16 +133,16 @@ impl eframe::App for MyApp {
             egui::CentralPanel::default().frame(egui::Frame::new().fill(egui::Color32::from_rgb(20,20,20))).show(ctx, |ui| {
                 ui.vertical_centered(|ui| {
                     ui.add_space(100.0);
-                    ui.label(egui::RichText::new(if is_vid {"📹"} else {"📞"}).size(70.0));
+                    ui.label(egui::RichText::new(if is_vid {"VIDEO CALL"} else {"VOICE CALL"}).size(30.0).color(egui::Color32::WHITE));
                     ui.label(egui::RichText::new(&cname).strong().size(28.0).color(egui::Color32::WHITE));
                     ui.label(egui::RichText::new(if is_vid {"Video Call..."} else {"Voice Call..."}).size(14.0).color(egui::Color32::GRAY));
                     ui.add_space(10.0);
                     ui.label(egui::RichText::new(format!("{:02}:{:02}", ctime/60, ctime%60)).size(22.0).color(egui::Color32::WHITE));
                     ui.add_space(40.0);
                     ui.horizontal_centered(|ui| {
-                        if ui.add_sized([60.0,60.0], egui::Button::new("🔇")).clicked() { self.call_msg = "Mute kiya".to_string(); }
-                        if ui.add_sized([60.0,60.0], egui::Button::new("🔊")).clicked() { self.call_msg = "Speaker ON".to_string(); }
-                        if ui.add_sized([70.0,60.0], egui::Button::new(egui::RichText::new("🔴").size(22.0)).fill(egui::Color32::RED)).clicked() {
+                        if ui.add_sized([60.0,60.0], egui::Button::new("MUTE")).clicked() { self.call_msg = "Mute kiya".to_string(); }
+                        if ui.add_sized([60.0,60.0], egui::Button::new("SPEAKER")).clicked() { self.call_msg = "Speaker ON".to_string(); }
+                        if ui.add_sized([70.0,60.0], egui::Button::new(egui::RichText::new("CUT").size(18.0)).fill(egui::Color32::RED)).clicked() {
                             self.in_call = false; self.call_msg = format!("{} se call khatam - {} sec", cname, ctime);
                         }
                     });
@@ -156,8 +156,7 @@ impl eframe::App for MyApp {
             egui::CentralPanel::default().frame(egui::Frame::new().fill(bg)).show(ctx, |ui| {
                 ui.vertical_centered(|ui| {
                     ui.add_space(80.0);
-                    ui.label(egui::RichText::new("💬").size(70.0));
-                    ui.label(egui::RichText::new("AT World Matter").strong().size(32.0).color(main));
+                    ui.label(egui::RichText::new("AT WORLD MATTER").strong().size(32.0).color(main));
                     ui.label(egui::RichText::new("WhatsApp jaisa - Apna App").size(14.0).color(egui::Color32::GRAY));
                     ui.add_space(20.0);
                     ui.label("Apna Naam:");
@@ -179,26 +178,25 @@ impl eframe::App for MyApp {
             });
             return;
         }
-        egui::TopBottomPanel::top("top_bar").exact_height(62.0).frame(egui::Frame::new().fill(main).inner_margin(egui::Margin{left:14, right:14, top:10, bottom:8})).show(ctx, |ui| {
+        // Top Bar - Neeche kiya taaki Time se na takraye, Icons kam kiye
+        egui::TopBottomPanel::top("top_bar").exact_height(68.0).frame(egui::Frame::new().fill(main).inner_margin(egui::Margin{left:14, right:14, top:28, bottom:8})).show(ctx, |ui| {
             ui.horizontal(|ui| {
-                ui.label(egui::RichText::new("AT World Matter").strong().size(20.0).color(egui::Color32::WHITE));
+                ui.label(egui::RichText::new("AT World Matter").strong().size(19.0).color(egui::Color32::WHITE));
                 ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
-                    if ui.button(egui::RichText::new("⋮").size(20.0).color(egui::Color32::WHITE)).clicked() { self.tab = Tab::Settings; }
-                    if ui.button(egui::RichText::new("🔍").size(18.0).color(egui::Color32::WHITE)).clicked() { self.tab = Tab::Chats; }
-                    if ui.button(egui::RichText::new("📷").size(18.0).color(egui::Color32::WHITE)).clicked() { self.tab = Tab::Updates; }
-                    if ui.button(egui::RichText::new("🎨").size(18.0).color(egui::Color32::WHITE)).clicked() { self.show_color = !self.show_color; }
-                    if ui.button(egui::RichText::new("👤").size(18.0).color(egui::Color32::WHITE)).clicked() { self.show_profile = !self.show_profile; }
+                    if ui.button(egui::RichText::new("MENU").size(13.0).color(egui::Color32::WHITE)).clicked() { self.tab = Tab::Settings; }
+                    if ui.button(egui::RichText::new("COLOR").size(13.0).color(egui::Color32::WHITE)).clicked() { self.show_color = !self.show_color; }
+                    if ui.button(egui::RichText::new("PROFILE").size(13.0).color(egui::Color32::WHITE)).clicked() { self.show_profile = !self.show_profile; }
                 });
             });
         });
         if self.selected_chat.is_empty() {
             egui::TopBottomPanel::bottom("tab_bar").exact_height(66.0).frame(egui::Frame::new().fill(card).inner_margin(egui::Margin{left:6, right:6, top:6, bottom:6})).show(ctx, |ui| {
                 ui.horizontal_centered(|ui| {
-                    for (t, icon, label, badge) in [(Tab::Chats,"💬","Chats", self.contacts.iter().map(|c| c.unread).sum::<i32>()),(Tab::Updates,"🔄","Updates", 3),(Tab::Communities,"👥","Communities", 0),(Tab::Calls,"📞","Calls", 1)] {
+                    for (t, label, badge) in [(Tab::Chats,"Chats", self.contacts.iter().map(|c| c.unread).sum::<i32>()),(Tab::Updates,"Updates", 3),(Tab::Communities,"Communities", 0),(Tab::Calls,"Calls", 1)] {
                         let sel = self.tab == t;
                         ui.vertical(|ui| {
-                            let btn_txt = if badge > 0 { format!("{} ({})\n{}", icon, badge, label) } else { format!("{}\n{}", icon, label) };
-                            if ui.add_sized([82.0, 44.0], egui::Button::new(egui::RichText::new(btn_txt).size(11.0).strong().color(if sel {main} else {egui::Color32::GRAY})).fill(if sel {egui::Color32::from_rgb(220,248,198)} else {card})).clicked() { self.tab = t; }
+                            let btn_txt = if badge > 0 { format!("{} ({})", label, badge) } else { label.to_string() };
+                            if ui.add_sized([82.0, 44.0], egui::Button::new(egui::RichText::new(btn_txt).size(12.0).strong().color(if sel {main} else {egui::Color32::GRAY})).fill(if sel {egui::Color32::from_rgb(220,248,198)} else {card})).clicked() { self.tab = t; }
                         });
                     }
                 });
@@ -208,33 +206,32 @@ impl eframe::App for MyApp {
             let chat_name = self.selected_chat.clone();
             let av_col = self.avatar_color(&chat_name);
             let av_init = chat_name.chars().next().unwrap_or('A').to_string();
-            egui::TopBottomPanel::top("chat_top").exact_height(60.0).frame(egui::Frame::new().fill(card).inner_margin(egui::Margin{left:10, right:10, top:8, bottom:6})).show(ctx, |ui| {
+            egui::TopBottomPanel::top("chat_top").exact_height(66.0).frame(egui::Frame::new().fill(card).inner_margin(egui::Margin{left:10, right:10, top:28, bottom:6})).show(ctx, |ui| {
                 ui.horizontal(|ui| {
-                    if ui.button("⬅").clicked() { self.selected_chat.clear(); self.call_msg.clear(); self.reply_to.clear(); }
-                    ui.label(egui::RichText::new(format!("● {}", av_init)).size(28.0).color(av_col));
+                    if ui.button("BACK").clicked() { self.selected_chat.clear(); self.call_msg.clear(); self.reply_to.clear(); }
+                    ui.label(egui::RichText::new(format!("[ {} ]", av_init)).size(22.0).color(av_col).strong());
                     ui.vertical(|ui| {
                         ui.label(egui::RichText::new(&chat_name).strong().size(17.0).color(txt));
                         ui.label(egui::RichText::new("online").size(11.0).color(egui::Color32::GREEN));
                     });
                     ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
-                        if ui.button("📞").clicked() { self.in_call = true; self.call_name = chat_name.clone(); self.call_time = 0; self.is_video_call = false; }
-                        if ui.button("📹").clicked() { self.in_call = true; self.call_name = chat_name.clone(); self.call_time = 0; self.is_video_call = true; }
+                        if ui.button("CALL").clicked() { self.in_call = true; self.call_name = chat_name.clone(); self.call_time = 0; self.is_video_call = false; }
+                        if ui.button("VIDEO").clicked() { self.in_call = true; self.call_name = chat_name.clone(); self.call_time = 0; self.is_video_call = true; }
                     });
                 });
             });
-            egui::TopBottomPanel::bottom("chat_input").exact_height(88.0).frame(egui::Frame::new().fill(card).inner_margin(egui::Margin{left:8, right:8, top:6, bottom:8})).show(ctx, |ui| {
+            egui::TopBottomPanel::bottom("chat_input").exact_height(92.0).frame(egui::Frame::new().fill(card).inner_margin(egui::Margin{left:8, right:8, top:6, bottom:8})).show(ctx, |ui| {
                 if !self.reply_to.is_empty() { ui.horizontal(|ui| { ui.label(egui::RichText::new(format!("Reply: {}", self.reply_to)).size(11.0).color(main)); if ui.button("X").clicked() { self.reply_to.clear(); } }); }
-                if !self.current_attachment.is_empty() { ui.label(egui::RichText::new(format!("📎 Attached: {}  [X hatane ke liye dabao]", self.current_attachment)).size(11.0).color(main)); }
+                if !self.current_attachment.is_empty() { ui.label(egui::RichText::new(format!("Attached: {}", self.current_attachment)).size(11.0).color(main)); }
                 ui.horizontal(|ui| {
-                    if ui.button("😊").clicked() { self.msg_input += "😊"; }
-                    if ui.button("📎").clicked() { self.current_attachment = "Photo_1.jpg".to_string(); self.call_msg = "📎 Photo chuna gaya! Ab Send dabao".to_string(); }
-                    ui.add(egui::TextEdit::singleline(&mut self.msg_input).hint_text("Message...").desired_width(150.0));
-                    if ui.button("📷").clicked() { self.current_attachment = "Camera_Photo.jpg".to_string(); self.call_msg = "📷 Camera Photo liya gaya!".to_string(); }
-                    if ui.add_sized([42.0, 38.0], egui::Button::new(egui::RichText::new("➤").size(18.0).color(egui::Color32::WHITE).strong()).fill(main)).clicked() && (!self.msg_input.trim().is_empty() || !self.current_attachment.is_empty()) {
+                    if ui.button("FILE").clicked() { self.current_attachment = "Photo_1.jpg".to_string(); self.call_msg = "Photo chuna gaya! Ab SEND dabao".to_string(); }
+                    ui.add(egui::TextEdit::singleline(&mut self.msg_input).hint_text("Message...").desired_width(140.0));
+                    if ui.button("PHOTO").clicked() { self.current_attachment = "Camera_Photo.jpg".to_string(); self.call_msg = "Camera Photo liya gaya!".to_string(); }
+                    if ui.add_sized([52.0, 38.0], egui::Button::new(egui::RichText::new("SEND").size(13.0).color(egui::Color32::WHITE).strong()).fill(main)).clicked() && (!self.msg_input.trim().is_empty() || !self.current_attachment.is_empty()) {
                         let mut t = if self.reply_to.is_empty() { self.msg_input.clone() } else { format!("Reply: {}", self.msg_input) };
-                        if !self.current_attachment.is_empty() { if !t.is_empty() { t = format!("{} \n📷 {}", t, self.current_attachment); } else { t = format!("📷 Photo/Video: {}", self.current_attachment); } self.current_attachment.clear(); }
+                        if !self.current_attachment.is_empty() { if !t.is_empty() { t = format!("{} \n[Photo] {}", t, self.current_attachment); } else { t = format!("[Photo] {}", self.current_attachment); } self.current_attachment.clear(); }
                         self.msg_input.clear(); self.reply_to.clear();
-                        self.messages.push(Msg{name: self.my_name.clone(), text: t, time: "Abhi".to_string(), tick: "✓✓".to_string(), starred: false});
+                        self.messages.push(Msg{name: self.my_name.clone(), text: t, time: "Abhi".to_string(), tick: "OK OK".to_string(), starred: false});
                     }
                 });
                 if !self.call_msg.is_empty() { ui.label(egui::RichText::new(&self.call_msg).size(11.0).color(main)); }
@@ -244,14 +241,14 @@ impl eframe::App for MyApp {
                     ui.horizontal(|ui| { ui.label("Chat Search:"); ui.add(egui::TextEdit::singleline(&mut self.chat_search).hint_text("Dhundo...").desired_width(150.0)); });
                     ui.add_space(6.0);
                     egui::Frame::new().fill(if self.dark_mode {egui::Color32::from_rgb(50,50,50)} else {egui::Color32::from_rgb(240, 253, 244)}).corner_radius(12.0).inner_margin(10.0).show(ui, |ui| {
-                        ui.label(egui::RichText::new(format!("🤖 {} - Tumhari Chat me", self.ai_name)).strong().color(main).size(15.0));
+                        ui.label(egui::RichText::new(format!("{} - Tumhari Chat me", self.ai_name)).strong().color(main).size(15.0));
                         ui.label("AI se pucho, wish banao, translate karo.");
                         ui.horizontal(|ui| {
                             ui.add(egui::TextEdit::singleline(&mut self.ai_input).hint_text("AI se pucho...").desired_width(170.0));
                             if ui.button("AI PUCHO").clicked() && !self.ai_input.trim().is_empty() {
                                 let q = self.ai_input.clone(); self.ai_input.clear();
                                 let an = self.ai_name.clone();
-                                self.messages.push(Msg{name: self.my_name.clone(), text: q.clone(), time:"Abhi".to_string(), tick:"✓✓".to_string(), starred:false});
+                                self.messages.push(Msg{name: self.my_name.clone(), text: q.clone(), time:"Abhi".to_string(), tick:"OK OK".to_string(), starred:false});
                                 let ans = if self.api_key.trim().is_empty() { format!("Testing Mode! Tumne pucha: '{}'", q) } else { format!("Real AI ON! Sawal: '{}'", q) };
                                 self.messages.push(Msg{name: an, text: ans, time:"Abhi".to_string(), tick:"".to_string(), starred:false});
                             }
@@ -274,7 +271,7 @@ impl eframe::App for MyApp {
                                 ui.horizontal(|ui| {
                                     ui.label(egui::RichText::new(&m.time).size(10.0).color(egui::Color32::GRAY));
                                     if !m.tick.is_empty() { ui.label(egui::RichText::new(&m.tick).size(10.0).color(egui::Color32::from_rgb(37,99,235))); }
-                                    if m.starred { ui.label("⭐"); }
+                                    if m.starred { ui.label("[STAR]"); }
                                 });
                                 ui.horizontal(|ui| {
                                     if ui.small_button("Reply").clicked() { self.reply_to = m.text.clone(); }
@@ -297,7 +294,7 @@ impl eframe::App for MyApp {
                     egui::Frame::new().fill(card).corner_radius(12.0).inner_margin(12.0).show(ui, |ui| {
                         ui.label(egui::RichText::new("Meri Profile").strong().size(18.0).color(txt));
                         let my_init = self.my_name.chars().next().unwrap_or('M').to_string();
-                        ui.label(egui::RichText::new(format!("● {}", my_init)).size(50.0).color(self.avatar_color(&self.my_name)));
+                        ui.label(egui::RichText::new(format!("[ {} ]", my_init)).size(32.0).color(self.avatar_color(&self.my_name)).strong());
                         ui.label("Naam:"); ui.add(egui::TextEdit::singleline(&mut self.my_name).desired_width(260.0));
                         ui.label("Number:"); ui.add(egui::TextEdit::singleline(&mut self.my_number).desired_width(260.0));
                         ui.label("About:"); ui.add(egui::TextEdit::singleline(&mut self.my_about).desired_width(260.0));
@@ -359,7 +356,7 @@ impl eframe::App for MyApp {
                             let ainit = c.name.chars().next().unwrap_or('A').to_string();
                             egui::Frame::new().fill(card).corner_radius(10.0).inner_margin(10.0).show(ui, |ui| {
                                 ui.horizontal(|ui| {
-                                    ui.label(egui::RichText::new(format!("● {}", ainit)).size(34.0).color(acol));
+                                    ui.label(egui::RichText::new(format!("[ {} ]", ainit)).size(22.0).color(acol).strong());
                                     ui.vertical(|ui| {
                                         ui.label(egui::RichText::new(&c.name).strong().size(16.0).color(txt));
                                         ui.label(egui::RichText::new(&c.about).size(11.0).color(egui::Color32::GRAY));
@@ -390,11 +387,11 @@ impl eframe::App for MyApp {
                             ui.label(egui::RichText::new("Mera Status").strong().size(16.0).color(txt));
                             ui.add(egui::TextEdit::singleline(&mut self.my_status).hint_text("Aaj kya soch rahe ho?").desired_width(260.0));
                             ui.horizontal(|ui| {
-                                if ui.button("🖼️ Photo Chuno").clicked() { self.my_status_photo = "📷 Status_Photo.jpg".to_string(); self.call_msg = "Photo Status chuna gaya!".to_string(); }
-                                if !self.my_status_photo.is_empty() { ui.label(egui::RichText::new(format!("📷 {}", self.my_status_photo)).size(11.0).color(main)); }
+                                if ui.button("Photo Chuno").clicked() { self.my_status_photo = "[Photo] Status_Photo.jpg".to_string(); self.call_msg = "Photo Status chuna gaya!".to_string(); }
+                                if !self.my_status_photo.is_empty() { ui.label(egui::RichText::new(format!("[Photo] {}", self.my_status_photo)).size(11.0).color(main)); }
                             });
                             if ui.button("Status Lagao").clicked() && (!self.my_status.trim().is_empty() || !self.my_status_photo.is_empty()) {
-                                let t = if self.my_status.is_empty() { format!("📷 {}", self.my_status_photo) } else if !self.my_status_photo.is_empty() { format!("{} \n📷 {}", self.my_status, self.my_status_photo) } else { self.my_status.clone() };
+                                let t = if self.my_status.is_empty() { format!("[Photo] {}", self.my_status_photo) } else if !self.my_status_photo.is_empty() { format!("{} \n[Photo] {}", self.my_status, self.my_status_photo) } else { self.my_status.clone() };
                                 self.statuses.push(StatusItem{name: "Mera Status".to_string(), text: t, time:"Abhi".to_string(), photo: self.my_status_photo.clone()});
                                 self.my_status.clear(); self.my_status_photo.clear(); self.call_msg = "Status Lag Gaya!".to_string();
                             }
@@ -404,7 +401,7 @@ impl eframe::App for MyApp {
                             egui::Frame::new().fill(card).corner_radius(10.0).inner_margin(10.0).show(ui, |ui| {
                                 ui.label(egui::RichText::new(&s.name).strong().color(txt));
                                 ui.label(&s.text);
-                                if !s.photo.is_empty() { ui.label(egui::RichText::new(format!("🖼️ Photo: {}", s.photo)).color(main)); }
+                                if !s.photo.is_empty() { ui.label(egui::RichText::new(format!("Photo: {}", s.photo)).color(main)); }
                                 ui.label(egui::RichText::new(&s.time).size(11.0).color(egui::Color32::GRAY));
                             });
                             ui.add_space(6.0);
