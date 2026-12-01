@@ -57,8 +57,7 @@ impl MyApp {
 }
 
 impl eframe::App for MyApp {
-    fn save(&mut self, storage: &mut dyn eframe::Storage) {
-        eframe::set_value(storage, eframe::APP_KEY, self);
+    fn save(&mut self, _storage: &mut dyn eframe::Storage) {
     }
     fn update(&mut self, ctx: &egui::Context, _frame: &mut eframe::Frame) {
         if ctx.input(|i| i.key_pressed(egui::Key::Escape)) {
@@ -192,103 +191,4 @@ impl eframe::App for MyApp {
 
         egui::CentralPanel::default().show(ctx, |ui| {
             if !self.selected_chat.is_empty() {
-                ui.horizontal(|ui| {
-                    if ui.button("< Back").clicked() { self.selected_chat.clear(); }
-                    ui.label(egui::RichText::new(format!("  {}", self.selected_chat)).size(19.0).strong());
-                    ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
-                        if ui.button("Video").clicked() { self.call_msg = format!("{} ko Video Call lag rahi hai...", self.selected_chat); }
-                        if ui.button("Call").clicked() { self.call_msg = format!("{} ko Call lag rahi hai...", self.selected_chat); ctx.open_url(egui::OpenUrl { url: "tel:+919999999999".to_string(), new_tab: false }); }
-                    });
-                });
-                if !self.call_msg.is_empty() { ui.label(egui::RichText::new(&self.call_msg).color(egui::Color32::from_rgb(255, 193, 7)).strong()); }
-                ui.separator();
-                egui::ScrollArea::vertical().show(ui, |ui| {
-                    for m in &self.messages { ui.add_space(6.0); ui.label(egui::RichText::new(format!("{}: {}", m.name, m.text)).size(16.0)); }
-                });
-                return;
-            }
-            match self.tab {
-                Tab::Chats => {
-                    ui.label(egui::RichText::new("Chats").size(18.0).strong());
-                    ui.separator();
-                    let chats = vec![
-                        ("AT BRAIN","Haan Malik! Ka haal ba?"),
-                        ("Poster Wala","Poster Ready Hai"),
-                        ("Guard Check","Sab Secure Hai"),
-                        ("Festival Wala","Happy Festival!"),
-                        ("AT Family - GROUP","Group me 5 log hai"),
-                    ];
-                    for (name, last) in chats {
-                        if !self.search.is_empty() && !name.to_lowercase().contains(&self.search.to_lowercase()) { continue; }
-                        if ui.add_sized([ui.available_width(), 44.0], egui::Button::new(format!("{} - {}", name, last))).clicked() { self.selected_chat = name.to_string(); self.call_msg.clear(); }
-                    }
-                },
-                Tab::Updates => {
-                    ui.label(egui::RichText::new("Updates / Status").size(18.0).strong());
-                    ui.separator();
-                    ui.label(format!("Mera Status: {}", self.status_msg));
-                    ui.separator();
-                    ui.label("AT BRAIN ka Status: Naya Poster Aa Gaya!");
-                    if ui.add_sized([ui.available_width(), 38.0], egui::Button::new("AT BRAIN ka Status Dekho")).clicked() { self.selected_chat = "AT BRAIN".to_string(); }
-                    ui.label("Poster Wala ka Status: Festival Offer 50% OFF");
-                    if ui.add_sized([ui.available_width(), 38.0], egui::Button::new("Poster Wala ka Status Dekho")).clicked() { self.selected_chat = "Poster Wala".to_string(); }
-                    ui.label("Festival Wala ka Status: Happy Festival!");
-                    if ui.add_sized([ui.available_width(), 38.0], egui::Button::new("Festival Wala ka Status Dekho")).clicked() { self.selected_chat = "Festival Wala".to_string(); }
-                },
-                Tab::Ads => {
-                    ui.label(egui::RichText::new("Poster / Ads - 3 Poster").size(20.0).strong());
-                    ui.separator();
-                    ui.label(egui::RichText::new("1. Festival Poster - 50% OFF - Rs.99").size(16.0).strong());
-                    if ui.button("Festival Poster Order Karo - Rs.99").clicked() { self.poster_ordered = "Festival".to_string(); self.call_msg = "Festival Poster Order Ho Gaya.".to_string(); }
-                    ui.separator();
-                    ui.label(egui::RichText::new("2. Birthday Poster - Rs.149").size(16.0).strong());
-                    if ui.button("Birthday Poster Order Karo - Rs.149").clicked() { self.poster_ordered = "Birthday".to_string(); self.call_msg = "Birthday Poster Order Ho Gaya.".to_string(); }
-                    ui.separator();
-                    ui.label(egui::RichText::new("3. Business Poster - Rs.199").size(16.0).strong());
-                    if ui.button("Business Poster Order Karo - Rs.199").clicked() { self.poster_ordered = "Business".to_string(); self.call_msg = "Business Poster Order Ho Gaya.".to_string(); }
-                    ui.separator();
-                    if !self.poster_ordered.is_empty() {
-                        ui.label(format!("Order Kiya: {} Poster", self.poster_ordered));
-                        if ui.add_sized([ui.available_width(), 44.0], egui::Button::new("Poster Download Karo")).clicked() { ctx.open_url(egui::OpenUrl { url: "https://atworldmatter.com/poster".to_string(), new_tab: false }); }
-                    }
-                    if !self.call_msg.is_empty() { ui.label(egui::RichText::new(&self.call_msg).color(egui::Color32::from_rgb(255, 193, 7)).strong()); }
-                },
-                Tab::Calls => {
-                    ui.label(egui::RichText::new("Calls").size(18.0).strong());
-                    ui.separator();
-                    ui.label("Number daal ke Call Karo:");
-                    ui.text_edit_singleline(&mut self.call_number);
-                    if ui.button("Is Number pe Call Karo").clicked() && !self.call_number.is_empty() { self.call_msg = format!("{} ko Call lag rahi hai...", self.call_number); ctx.open_url(egui::OpenUrl { url: format!("tel:{}", self.call_number), new_tab: false }); }
-                    if !self.call_msg.is_empty() { ui.label(egui::RichText::new(&self.call_msg).color(egui::Color32::from_rgb(255, 193, 7)).strong()); }
-                    ui.separator();
-                    ui.label(egui::RichText::new("Call History").size(16.0).strong());
-                    let calls = vec![("AT BRAIN","Aaj, Missed Call"),("Poster Wala","Kal, Outgoing - 2 min"),("Festival Wala","Kal, Incoming - 5 min"),("Guard Check","Parso, Missed Call")];
-                    for (name, info) in calls {
-                        ui.horizontal(|ui| {
-                            ui.label(format!("{} - {}", name, info));
-                            if ui.button("Call").clicked() { self.call_msg = format!("{} ko Call lag rahi hai...", name); ctx.open_url(egui::OpenUrl { url: "tel:+919999999999".to_string(), new_tab: false }); }
-                            if ui.button("Chat").clicked() { self.selected_chat = name.to_string(); }
-                        });
-                    }
-                },
-            }
-        });
-    }
-}
-
-#[cfg(target_os = "android")]
-#[no_mangle]
-pub fn android_main(app: winit::platform::android::activity::AndroidApp) {
-    let mut options = eframe::NativeOptions::default();
-    options.android_app = Some(app);
-    let _ = eframe::run_native("AT World Matter", options, Box::new(|cc| {
-        Ok(Box::new(cc.storage.and_then(|s| eframe::get_value(s, eframe::APP_KEY)).unwrap_or_default()) as Box<dyn eframe::App>)
-    }));
-}
-#[cfg(not(target_os = "android"))]
-fn main() {
-    let options = eframe::NativeOptions::default();
-    let _ = eframe::run_native("AT World Matter", options, Box::new(|cc| {
-        Ok(Box::new(cc.storage.and_then(|s| eframe::get_value(s, eframe::APP_KEY)).unwrap_or_default()) as Box<dyn eframe::App>)
-    }));
-}
+                ui.horizontal(|
