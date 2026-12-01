@@ -72,7 +72,6 @@ impl eframe::App for MyApp {
         visuals.override_text_color = Some(egui::Color32::WHITE);
         ctx.set_visuals(visuals);
 
-        // ============ LOGIN ============
         if self.screen == Screen::Login {
             egui::CentralPanel::default().show(ctx, |ui| {
                 ui.add_space(40.0);
@@ -107,7 +106,6 @@ impl eframe::App for MyApp {
             return;
         }
 
-        // ============ SETTINGS - PURA ============
         if self.screen == Screen::Settings {
             egui::TopBottomPanel::top("set_top").show(ctx, |ui| {
                 ui.horizontal(|ui| {
@@ -145,7 +143,6 @@ impl eframe::App for MyApp {
             return;
         }
 
-        // ============ TOP HEADER ============
         egui::TopBottomPanel::top("header").show(ctx, |ui| {
             ui.horizontal(|ui| {
                 if ui.button("<-").clicked() { if !self.selected_chat.is_empty() { self.selected_chat.clear(); } else { self.tab = Tab::Chats; } }
@@ -193,7 +190,6 @@ impl eframe::App for MyApp {
             });
         }
 
-        // ============ MAIN ============
         egui::CentralPanel::default().show(ctx, |ui| {
             if !self.selected_chat.is_empty() {
                 ui.horizontal(|ui| {
@@ -286,13 +282,13 @@ pub fn android_main(app: winit::platform::android::activity::AndroidApp) {
     let mut options = eframe::NativeOptions::default();
     options.android_app = Some(app);
     let _ = eframe::run_native("AT World Matter", options, Box::new(|cc| {
-        Ok(Box::new(cc.storage.and_then(|s| eframe::get_value(s, eframe::APP_KEY)).unwrap_or_default()) as Box<dyn eframe::App>
+        Ok(Box::new(cc.storage.and_then(|s| eframe::get_value(s, eframe::APP_KEY)).unwrap_or_default()) as Box<dyn eframe::App>)
     }));
 }
 #[cfg(not(target_os = "android"))]
 fn main() {
     let options = eframe::NativeOptions::default();
     let _ = eframe::run_native("AT World Matter", options, Box::new(|cc| {
-        Ok(Box::new(cc.storage.and_then(|s| eframe::get_value(s, eframe::APP_KEY)).unwrap_or_default()) as Box<dyn eframe::App>
+        Ok(Box::new(cc.storage.and_then(|s| eframe::get_value(s, eframe::APP_KEY)).unwrap_or_default()) as Box<dyn eframe::App>)
     }));
 }
