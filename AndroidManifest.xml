@@ -3,15 +3,13 @@
     <uses-permission android:name="android.permission.INTERNET" />
     <application
         android:label="AT World Matter"
-        android:icon="@mipmap/ic_launcher"
-        android:roundIcon="@mipmap/ic_launcher"
         android:allowBackup="true"
         android:theme="@android:style/Theme.Material.NoActionBar">
         <activity
             android:name="android.app.NativeActivity"
             android:exported="true"
             android:configChanges="orientation|keyboardHidden|screenSize">
-            <meta-data android:name="android.app.lib_name" android:value="AT_Matt_Apk" />
+            <meta-data android:name="android.app.lib_name" android:value="at_world_matter" />
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
