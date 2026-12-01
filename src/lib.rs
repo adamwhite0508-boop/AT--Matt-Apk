@@ -417,9 +417,10 @@ impl eframe::App for MyApp {
     }
 }
 
+// --- FIXED PART ---
 #[cfg(target_os = "android")]
 #[no_mangle]
-fn android_main(app: android_activity::AndroidApp) -> android_activity::AndroidApp {
+fn android_main(app: android_activity::AndroidApp) {
     let mut options = eframe::NativeOptions::default();
     options.viewport = egui::ViewportBuilder::default().with_inner_size([420.0, 780.0]);
     options.android_app = Some(app);
@@ -428,7 +429,6 @@ fn android_main(app: android_activity::AndroidApp) -> android_activity::AndroidA
         options,
         Box::new(|_| Ok(Box::new(MyApp::default()))),
     );
-    android_activity::AndroidApp::default()
 }
 
 #[cfg(not(target_os = "android"))]
