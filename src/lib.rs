@@ -33,7 +33,6 @@ struct MyApp {
     show_archived: bool, show_starred: bool, delete_confirm: String,
     privacy_last_seen: String, privacy_photo: String, privacy_about: String,
     help_text: String, invite_link: String, delete_idx: Option<usize>,
-    // 3,4,5 FIX - Naye fields
     current_attachment: String, my_status_photo: String, in_call: bool, call_name: String, call_time: i32, is_video_call: bool,
 }
 
@@ -106,7 +105,6 @@ impl MyApp {
     fn bg_color(&self) -> egui::Color32 { if self.dark_mode { egui::Color32::from_rgb(18,18,18) } else { egui::Color32::from_rgb(245,245,245) } }
     fn card_color(&self) -> egui::Color32 { if self.dark_mode { egui::Color32::from_rgb(40,40,40) } else { egui::Color32::WHITE } }
     fn text_color(&self) -> egui::Color32 { if self.dark_mode { egui::Color32::WHITE } else { egui::Color32::BLACK } }
-    // 6. FIX - Avatar Colour
     fn avatar_color(&self, name: &str) -> egui::Color32 {
         match name.chars().next().unwrap_or('A') {
             'R' => egui::Color32::from_rgb(255,100,100),
@@ -123,14 +121,11 @@ impl MyApp {
 
 impl eframe::App for MyApp {
     fn update(&mut self, ctx: &egui::Context, _frame: &mut eframe::Frame) {
-        // 1 + 7 FIX - Kaale Box + Dark Mode
         if self.dark_mode { ctx.set_visuals(egui::Visuals::dark()); } else { ctx.set_visuals(egui::Visuals::light()); }
         let main = self.main_color();
         let bg = self.bg_color();
         let card = self.card_color();
         let txt = self.text_color();
-
-        // 5 FIX - Call Screen
         if self.in_call {
             let cname = self.call_name.clone();
             let is_vid = self.is_video_call;
@@ -147,7 +142,7 @@ impl eframe::App for MyApp {
                     ui.horizontal_centered(|ui| {
                         if ui.add_sized([60.0,60.0], egui::Button::new("🔇")).clicked() { self.call_msg = "Mute kiya".to_string(); }
                         if ui.add_sized([60.0,60.0], egui::Button::new("🔊")).clicked() { self.call_msg = "Speaker ON".to_string(); }
-                        if ui.add_sized([70.0,60.0], egui::Button::new(egui::RichText::new("🔴").size(22.0))).fill(egui::Color32::RED)).clicked() {
+                        if ui.add_sized([70.0,60.0], egui::Button::new(egui::RichText::new("🔴").size(22.0)).fill(egui::Color32::RED)).clicked() {
                             self.in_call = false; self.call_msg = format!("{} se call khatam - {} sec", cname, ctime);
                         }
                     });
@@ -157,7 +152,6 @@ impl eframe::App for MyApp {
             self.call_time += 1;
             return;
         }
-
         if !self.logged {
             egui::CentralPanel::default().frame(egui::Frame::new().fill(bg)).show(ctx, |ui| {
                 ui.vertical_centered(|ui| {
@@ -185,7 +179,6 @@ impl eframe::App for MyApp {
             });
             return;
         }
-        // 2 FIX - Top Bar Chhota 82 -> 62, Bottom 82 -> 66
         egui::TopBottomPanel::top("top_bar").exact_height(62.0).frame(egui::Frame::new().fill(main).inner_margin(egui::Margin{left:14, right:14, top:10, bottom:8})).show(ctx, |ui| {
             ui.horizontal(|ui| {
                 ui.label(egui::RichText::new("AT World Matter").strong().size(20.0).color(egui::Color32::WHITE));
@@ -218,7 +211,6 @@ impl eframe::App for MyApp {
             egui::TopBottomPanel::top("chat_top").exact_height(60.0).frame(egui::Frame::new().fill(card).inner_margin(egui::Margin{left:10, right:10, top:8, bottom:6})).show(ctx, |ui| {
                 ui.horizontal(|ui| {
                     if ui.button("⬅").clicked() { self.selected_chat.clear(); self.call_msg.clear(); self.reply_to.clear(); }
-                    // 6 FIX - Avatar
                     ui.label(egui::RichText::new(format!("● {}", av_init)).size(28.0).color(av_col));
                     ui.vertical(|ui| {
                         ui.label(egui::RichText::new(&chat_name).strong().size(17.0).color(txt));
@@ -232,11 +224,9 @@ impl eframe::App for MyApp {
             });
             egui::TopBottomPanel::bottom("chat_input").exact_height(88.0).frame(egui::Frame::new().fill(card).inner_margin(egui::Margin{left:8, right:8, top:6, bottom:8})).show(ctx, |ui| {
                 if !self.reply_to.is_empty() { ui.horizontal(|ui| { ui.label(egui::RichText::new(format!("Reply: {}", self.reply_to)).size(11.0).color(main)); if ui.button("X").clicked() { self.reply_to.clear(); } }); }
-                // 3 FIX - Attachment dikhao
                 if !self.current_attachment.is_empty() { ui.label(egui::RichText::new(format!("📎 Attached: {}  [X hatane ke liye dabao]", self.current_attachment)).size(11.0).color(main)); }
                 ui.horizontal(|ui| {
                     if ui.button("😊").clicked() { self.msg_input += "😊"; }
-                    // 3 FIX - Photo / Video / Document
                     if ui.button("📎").clicked() { self.current_attachment = "Photo_1.jpg".to_string(); self.call_msg = "📎 Photo chuna gaya! Ab Send dabao".to_string(); }
                     ui.add(egui::TextEdit::singleline(&mut self.msg_input).hint_text("Message...").desired_width(150.0));
                     if ui.button("📷").clicked() { self.current_attachment = "Camera_Photo.jpg".to_string(); self.call_msg = "📷 Camera Photo liya gaya!".to_string(); }
@@ -253,7 +243,6 @@ impl eframe::App for MyApp {
                 egui::ScrollArea::vertical().show(ui, |ui| {
                     ui.horizontal(|ui| { ui.label("Chat Search:"); ui.add(egui::TextEdit::singleline(&mut self.chat_search).hint_text("Dhundo...").desired_width(150.0)); });
                     ui.add_space(6.0);
-                    // AI JAGAH - Jaisi thi waisi rakhi hai, baad me asli AI lagega
                     egui::Frame::new().fill(if self.dark_mode {egui::Color32::from_rgb(50,50,50)} else {egui::Color32::from_rgb(240, 253, 244)}).corner_radius(12.0).inner_margin(10.0).show(ui, |ui| {
                         ui.label(egui::RichText::new(format!("🤖 {} - Tumhari Chat me", self.ai_name)).strong().color(main).size(15.0));
                         ui.label("AI se pucho, wish banao, translate karo.");
@@ -307,7 +296,6 @@ impl eframe::App for MyApp {
                 if self.show_profile {
                     egui::Frame::new().fill(card).corner_radius(12.0).inner_margin(12.0).show(ui, |ui| {
                         ui.label(egui::RichText::new("Meri Profile").strong().size(18.0).color(txt));
-                        // 6 FIX - Meri Photo Avatar
                         let my_init = self.my_name.chars().next().unwrap_or('M').to_string();
                         ui.label(egui::RichText::new(format!("● {}", my_init)).size(50.0).color(self.avatar_color(&self.my_name)));
                         ui.label("Naam:"); ui.add(egui::TextEdit::singleline(&mut self.my_name).desired_width(260.0));
@@ -402,7 +390,6 @@ impl eframe::App for MyApp {
                             ui.label(egui::RichText::new("Mera Status").strong().size(16.0).color(txt));
                             ui.add(egui::TextEdit::singleline(&mut self.my_status).hint_text("Aaj kya soch rahe ho?").desired_width(260.0));
                             ui.horizontal(|ui| {
-                                // 4 FIX - Photo Status
                                 if ui.button("🖼️ Photo Chuno").clicked() { self.my_status_photo = "📷 Status_Photo.jpg".to_string(); self.call_msg = "Photo Status chuna gaya!".to_string(); }
                                 if !self.my_status_photo.is_empty() { ui.label(egui::RichText::new(format!("📷 {}", self.my_status_photo)).size(11.0).color(main)); }
                             });
@@ -487,18 +474,13 @@ impl eframe::App for MyApp {
     }
 }
 
-// --- FIXED PART ---
 #[cfg(target_os = "android")]
 #[no_mangle]
 fn android_main(app: android_activity::AndroidApp) {
     let mut options = eframe::NativeOptions::default();
     options.viewport = egui::ViewportBuilder::default().with_inner_size([420.0, 780.0]);
     options.android_app = Some(app);
-    let _ = eframe::run_native(
-        "AT World Matter",
-        options,
-        Box::new(|_| Ok(Box::new(MyApp::default()))),
-    );
+    let _ = eframe::run_native("AT World Matter", options, Box::new(|_| Ok(Box::new(MyApp::default()))));
 }
 
 #[cfg(not(target_os = "android"))]
