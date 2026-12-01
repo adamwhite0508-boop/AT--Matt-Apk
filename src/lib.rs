@@ -417,6 +417,21 @@ impl eframe::App for MyApp {
     }
 }
 
+#[cfg(target_os = "android")]
+#[no_mangle]
+fn android_main(app: android_activity::AndroidApp) -> android_activity::AndroidApp {
+    let mut options = eframe::NativeOptions::default();
+    options.viewport = egui::ViewportBuilder::default().with_inner_size([420.0, 780.0]);
+    options.android_app = Some(app);
+    let _ = eframe::run_native(
+        "AT World Matter",
+        options,
+        Box::new(|_| Ok(Box::new(MyApp::default()))),
+    );
+    android_activity::AndroidApp::default()
+}
+
+#[cfg(not(target_os = "android"))]
 fn main() -> eframe::Result<()> {
     let options = eframe::NativeOptions { viewport: egui::ViewportBuilder::default().with_inner_size([420.0, 780.0]), ..Default::default() };
     eframe::run_native("AT World Matter", options, Box::new(|_| Ok(Box::new(MyApp::default()))))
