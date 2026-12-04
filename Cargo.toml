@@ -3,9 +3,10 @@ name = "at-world-matter"
 version = "0.1.0"
 edition = "2021"
 
-[[bin]]
-name = "at-world-matter"
+[lib]
+name = "at_world_matter"
 path = "src/main.rs"
+crate-type = ["cdylib"]
 
 [dependencies]
 eframe = "0.31"
