@@ -8,10 +8,10 @@ name = "at-world-matter"
 path = "src/main.rs"
 
 [dependencies]
+eframe = "0.31"
+egui = "0.31"
+android-activity = "0.6"
 
 [package.metadata.android]
 package = "com.atworld.matter"
 target_sdk_version = 30
-
-[package.metadata.android.permissions]
-services = []
