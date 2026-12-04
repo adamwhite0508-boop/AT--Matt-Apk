@@ -10,29 +10,23 @@ jobs:
       ANDROID_NDK_HOME: /usr/local/lib/android/sdk/ndk/27.0.12077973
     steps:
       - uses: actions/checkout@v4
-
       - name: Setup Java
         uses: actions/setup-java@v4
         with:
           distribution: 'temurin'
           java-version: '17'
-
       - name: Install Platform 30 + NDK
         run: |
           echo "y" | $ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager "platforms;android-30" "platform-tools" "build-tools;30.0.3" "ndk;27.0.12077973"
           ls $ANDROID_HOME/platforms/
-
       - name: Setup Rust
         uses: dtolnay/rust-toolchain@stable
         with:
           targets: aarch64-linux-android
-
       - name: Install cargo-apk
         run: cargo install cargo-apk --version 0.9.3 --locked
-
       - name: Build APK
         run: cargo apk build --release
-
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
