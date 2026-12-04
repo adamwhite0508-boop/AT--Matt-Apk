@@ -1,4 +1,4 @@
-// AT World Matter - RUST VERSION - FIXED
+// AT World Matter - RUST VERSION - FINAL FIXED
 use eframe::egui;
 use std::time::{Instant, Duration};
 
@@ -266,19 +266,13 @@ impl eframe::App for MyApp {
     }
 }
 
-// ===== FIXED PART - YAHI FIX KIYA HAI =====
 #[cfg(target_os = "android")]
 #[no_mangle]
-fn android_main(app: android_activity::AndroidApp) {
+pub fn android_main(app: android_activity::AndroidApp) {
     let mut options = eframe::NativeOptions::default();
     options.viewport = egui::ViewportBuilder::default().with_inner_size([420.0, 780.0]);
     options.android_app = Some(app);
     let _ = eframe::run_native("AT World Matter", options, Box::new(|_| Ok(Box::new(MyApp::default()))));
-}
-
-#[cfg(target_os = "android")]
-fn main() {
-    // Android ke liye khali main - asli kaam android_main karta hai
 }
 
 #[cfg(not(target_os = "android"))]
