@@ -1,4 +1,4 @@
-// AT World Matter - RUST VERSION - Acode wala HTML ab Rust me
+// AT World Matter - RUST VERSION - FIXED
 use eframe::egui;
 use std::time::{Instant, Duration};
 
@@ -266,6 +266,7 @@ impl eframe::App for MyApp {
     }
 }
 
+// ===== FIXED PART - YAHI FIX KIYA HAI =====
 #[cfg(target_os = "android")]
 #[no_mangle]
 fn android_main(app: android_activity::AndroidApp) {
@@ -274,6 +275,12 @@ fn android_main(app: android_activity::AndroidApp) {
     options.android_app = Some(app);
     let _ = eframe::run_native("AT World Matter", options, Box::new(|_| Ok(Box::new(MyApp::default()))));
 }
+
+#[cfg(target_os = "android")]
+fn main() {
+    // Android ke liye khali main - asli kaam android_main karta hai
+}
+
 #[cfg(not(target_os = "android"))]
 fn main() -> eframe::Result<()> {
     let options = eframe::NativeOptions { viewport: egui::ViewportBuilder::default().with_inner_size([420.0, 780.0]), ..Default::default() };
