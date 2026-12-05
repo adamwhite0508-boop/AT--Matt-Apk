@@ -7,13 +7,17 @@
         android:theme="@style/Theme.ATMatt">
 
         <activity
-            android:name=".MainActivity"
+            android:name="com.atworld.matters.MainActivity"
             android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
+
+        <activity
+            android:name="com.atworld.matters.ChatActivity"
+            android:exported="false" />
 
     </application>
 
