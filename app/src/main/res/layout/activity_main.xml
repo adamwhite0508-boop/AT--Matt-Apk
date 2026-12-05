@@ -51,14 +51,47 @@
             android:gravity="center" />
     </LinearLayout>
 
-    <TextView
-        android:id="@+id/chatList"
+    <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="0dp"
         android:layout_weight="1"
-        android:padding="16dp"
-        android:textSize="16sp"
-        android:text="No chats yet" />
+        android:orientation="vertical">
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="60dp"
+            android:text="  Adam White\n  Hi, kaise ho?"
+            android:textSize="16sp"
+            android:gravity="center_vertical"
+            android:paddingLeft="16dp" />
+
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="1dp"
+            android:background="#EEEEEE" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="60dp"
+            android:text="  Test User\n  Hello AT World!"
+            android:textSize="16sp"
+            android:gravity="center_vertical"
+            android:paddingLeft="16dp" />
+
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="1dp"
+            android:background="#EEEEEE" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="60dp"
+            android:text="  Group Chat\n  Welcome to AT World"
+            android:textSize="16sp"
+            android:gravity="center_vertical"
+            android:paddingLeft="16dp" />
+
+    </LinearLayout>
 
     <com.google.android.material.floatingactionbutton.FloatingActionButton
         android:id="@+id/fabNewChat"
@@ -67,6 +100,7 @@
         android:layout_gravity="end"
         android:layout_margin="16dp"
         android:contentDescription="New Chat"
+        app:srcCompat="@android:drawable/ic_input_add"
         app:backgroundTint="#25D366" />
 
 </LinearLayout>
