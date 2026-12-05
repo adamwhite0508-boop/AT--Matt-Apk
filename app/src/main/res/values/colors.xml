@@ -1,1 +1,10 @@
-
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="atBackground">#ECE5DD</color>
+    <color name="atSurface">#FFFFFF</color>
+    <color name="atGreen">#075E54</color>
+    <color name="atText">#111B21</color>
+    <color name="atMuted">#667781</color>
+    <color name="atBorder">#D9D9D9</color>
+    <color name="atWhite">#FFFFFF</color>
+</resources>
