@@ -1,6 +1,5 @@
 package com.atworld.matters
 
-import com.atworld.matter.R
 import android.os.Bundle
 import android.os.Handler
 import android.os.Looper
