@@ -8,7 +8,7 @@
     <TextView
         android:layout_width="match_parent"
         android:layout_height="56dp"
-        android:text="AT World Matter"
+        android:text="AT World Matters"
         android:textSize="22sp"
         android:textColor="#FFFFFF"
         android:background="#075E54"
