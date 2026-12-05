@@ -1,5 +1,6 @@
 package com.atworld.matters
 
+import com.atworld.matter.R
 import android.content.Intent
 import android.os.Bundle
 import android.widget.TextView
