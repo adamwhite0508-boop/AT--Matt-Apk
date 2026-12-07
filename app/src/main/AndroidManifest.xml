@@ -7,13 +7,25 @@
         android:theme="@style/Theme.ATMatt">
 
         <activity
-            android:name="com.atworld.matter.LoginActivity"
+            android:name="com.atworld.matter.WelcomeActivity"
             android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
+
+        <activity
+            android:name="com.atworld.matter.LoginActivity"
+            android:exported="false" />
+
+        <activity
+            android:name="com.atworld.matter.OtpActivity"
+            android:exported="false" />
+
+        <activity
+            android:name="com.atworld.matter.ProfileActivity"
+            android:exported="false" />
 
         <activity
             android:name="com.atworld.matter.MainActivity"
