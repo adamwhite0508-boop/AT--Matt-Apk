@@ -2,7 +2,8 @@
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:orientation="vertical">
+    android:orientation="vertical"
+    android:background="#FFFFFF">
 
     <TextView
         android:layout_width="match_parent"
@@ -26,7 +27,7 @@
         <TextView
             android:layout_width="50dp"
             android:layout_height="50dp"
-            android:background="#25D366"
+            android:background="@drawable/circle_green"
             android:text="A"
             android:textColor="#FFFFFF"
             android:textSize="22sp"
@@ -66,7 +67,7 @@
         <TextView
             android:layout_width="50dp"
             android:layout_height="50dp"
-            android:background="#FF6B9D"
+            android:background="@drawable/circle_pink"
             android:text="P"
             android:textColor="#FFFFFF"
             android:textSize="22sp"
@@ -106,7 +107,7 @@
         <TextView
             android:layout_width="50dp"
             android:layout_height="50dp"
-            android:background="#4A90D9"
+            android:background="@drawable/circle_blue"
             android:text="R"
             android:textColor="#FFFFFF"
             android:textSize="22sp"
