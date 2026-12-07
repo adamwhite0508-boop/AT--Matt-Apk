@@ -1,14 +1,18 @@
 package com.atworld.matter
 
+import android.content.Intent
 import android.os.Bundle
+import android.widget.Button
 import androidx.appcompat.app.AppCompatActivity
 
 class MainActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_main)
+
+        val btnChat = findViewById<Button>(R.id.btnChat)
+        btnChat.setOnClickListener {
+            startActivity(Intent(this, ChatActivity::class.java))
+        }
     }
 }
-<activity
-    android:name="com.atworld.matter.ChatActivity"
-    android:exported="false" />
