@@ -3,37 +3,55 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:orientation="vertical"
-    android:gravity="center"
-    android:padding="24dp">
+    android:padding="24dp"
+    android:background="#FFFFFF">
 
     <TextView
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:text="Matt - Login"
-        android:textSize="28sp"
-        android:textStyle="bold" />
+        android:text="Enter your phone number"
+        android:textSize="22sp"
+        android:textStyle="bold"
+        android:layout_marginTop="40dp"/>
 
-    <EditText
-        android:id="@+id/etPhone"
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="MATTER will send an SMS to verify."
+        android:textSize="14sp"
+        android:layout_marginTop="8dp"/>
+
+    <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:hint="Phone Number"
-        android:inputType="phone"
-        android:layout_marginTop="24dp" />
+        android:orientation="horizontal"
+        android:layout_marginTop="30dp">
 
-    <EditText
-        android:id="@+id/etOtp"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:hint="OTP (1234)"
-        android:inputType="number"
-        android:layout_marginTop="16dp" />
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="50dp"
+            android:text="+91"
+            android:textSize="18sp"
+            android:gravity="center"
+            android:padding="10dp"/>
+
+        <EditText
+            android:id="@+id/etPhone"
+            android:layout_width="0dp"
+            android:layout_weight="1"
+            android:layout_height="50dp"
+            android:hint="Phone number"
+            android:inputType="phone"
+            android:maxLength="10"/>
+    </LinearLayout>
 
     <Button
-        android:id="@+id/btnLogin"
+        android:id="@+id/btnNext"
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:text="Login"
-        android:layout_marginTop="24dp" />
+        android:layout_height="50dp"
+        android:text="Next"
+        android:textColor="#FFFFFF"
+        android:backgroundTint="#25D366"
+        android:layout_marginTop="30dp"/>
 
 </LinearLayout>
