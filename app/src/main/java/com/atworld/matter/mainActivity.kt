@@ -9,3 +9,6 @@ class MainActivity : AppCompatActivity() {
         setContentView(R.layout.activity_main)
     }
 }
+<activity
+    android:name="com.atworld.matter.ChatActivity"
+    android:exported="false" />
