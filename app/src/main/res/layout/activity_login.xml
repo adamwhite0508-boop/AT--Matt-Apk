@@ -3,115 +3,37 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:orientation="vertical"
-    android:background="#FFFFFF"
     android:gravity="center"
     android:padding="24dp">
 
     <TextView
-        android:layout_width="90dp"
-        android:layout_height="90dp"
-        android:background="@drawable/circle_green"
-        android:text="AT"
-        android:textColor="#FFFFFF"
-        android:textSize="32sp"
-        android:textStyle="bold"
-        android:gravity="center" />
-
-    <TextView
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:text="AT World"
+        android:text="Matt - Login"
         android:textSize="28sp"
-        android:textStyle="bold"
+        android:textStyle="bold" />
+
+    <EditText
+        android:id="@+id/etPhone"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:hint="Phone Number"
+        android:inputType="phone"
+        android:layout_marginTop="24dp" />
+
+    <EditText
+        android:id="@+id/etOtp"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:hint="OTP (1234)"
+        android:inputType="number"
         android:layout_marginTop="16dp" />
 
-    <TextView
-        android:id="@+id/tvSubtitle"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="Welcome back!"
-        android:textColor="#666666"
-        android:textSize="16sp"
-        android:layout_marginTop="4dp"
-        android:layout_marginBottom="32dp" />
-
-    <!-- LOGIN LAYOUT -->
-    <LinearLayout
-        android:id="@+id/layoutLogin"
+    <Button
+        android:id="@+id/btnLogin"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:orientation="vertical">
-
-        <EditText
-            android:id="@+id/etName"
-            android:layout_width="match_parent"
-            android:layout_height="56dp"
-            android:hint="Apna naam likho"
-            android:background="@drawable/edit_bg"
-            android:padding="16dp"
-            android:textSize="16sp" />
-
-        <EditText
-            android:id="@+id/etPhone"
-            android:layout_width="match_parent"
-            android:layout_height="56dp"
-            android:hint="Mobile Number"
-            android:inputType="phone"
-            android:background="@drawable/edit_bg"
-            android:padding="16dp"
-            android:textSize="16sp"
-            android:layout_marginTop="12dp" />
-
-        <Button
-            android:id="@+id/btnSendOtp"
-            android:layout_width="match_parent"
-            android:layout_height="56dp"
-            android:text="SEND OTP"
-            android:textSize="18sp"
-            android:textStyle="bold"
-            android:backgroundTint="#25D366"
-            android:layout_marginTop="24dp" />
-
-    </LinearLayout>
-
-    <!-- OTP LAYOUT -->
-    <LinearLayout
-        android:id="@+id/layoutOtp"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:orientation="vertical"
-        android:visibility="gone">
-
-        <EditText
-            android:id="@+id/etOtp"
-            android:layout_width="match_parent"
-            android:layout_height="56dp"
-            android:hint="OTP likho - 1234"
-            android:inputType="number"
-            android:background="@drawable/edit_bg"
-            android:padding="16dp"
-            android:textSize="16sp" />
-
-        <Button
-            android:id="@+id/btnVerifyOtp"
-            android:layout_width="match_parent"
-            android:layout_height="56dp"
-            android:text="VERIFY OTP"
-            android:textSize="18sp"
-            android:textStyle="bold"
-            android:backgroundTint="#25D366"
-            android:layout_marginTop="16dp" />
-
-    </LinearLayout>
-
-    <TextView
-        android:id="@+id/btnSkip"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="Skip - Guest banke dekho"
-        android:textColor="#25D366"
-        android:textSize="16sp"
-        android:textStyle="bold"
+        android:text="Login"
         android:layout_marginTop="24dp" />
 
 </LinearLayout>
