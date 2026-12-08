@@ -18,6 +18,8 @@ import androidx.appcompat.app.AppCompatActivity
 import androidx.core.app.NotificationCompat
 import androidx.core.content.ContextCompat
 import java.io.File
+import java.text.SimpleDateFormat
+import java.util.*
 
 class ChatActivity : AppCompatActivity() {
     private lateinit var chatLayout: LinearLayout
@@ -28,18 +30,25 @@ class ChatActivity : AppCompatActivity() {
     private var isBlocked = false
     private var recorder: MediaRecorder? = null
     private var isRecording = false
-    private val messages = mutableListOf("Hi! ✓✓")
+    private fun timeNow(): String = SimpleDateFormat("hh:mm a", Locale.getDefault()).format(Date())
+    private val messages = mutableListOf("Hi! ✓✓ • ${SimpleDateFormat("hh:mm a", Locale.getDefault()).format(Date())}")
     private lateinit var adapter: BaseAdapter
     private val colors = mapOf("White" to "#FFFFFF","Light Blue" to "#D6EAF8","Light Green" to "#D5F5E3","Light Pink" to "#FADBD8","Light Purple" to "#E8DAEF")
 
     private val pickPhoto = registerForActivityResult(ActivityResultContracts.GetContent()) { uri: Uri? ->
-        if (uri != null) { messages.add("📷 Photo: $uri ✓✓"); adapter.notifyDataSetChanged(); showNotification("Photo bheji gayi") }
+        if (uri != null) { messages.add("📷 Photo ✓✓ • ${timeNow()}"); adapter.notifyDataSetChanged(); showNotification("Photo bheji gayi") }
     }
     private val pickProfile = registerForActivityResult(ActivityResultContracts.GetContent()) { uri: Uri? ->
-        if (uri != null) { imgProfile.setImageURI(uri); getSharedPreferences("ATWorld", MODE_PRIVATE).edit().putString("profileUri", uri.toString()).apply(); Toast.makeText(this, "Profile Photo lag gayi!", Toast.LENGTH_SHORT).show() }
+        if (uri != null) {
+            imgProfile.imageTintList = null; imgProfile.setColorFilter(null)
+            imgProfile.setImageURI(uri)
+            // FIX: Ab same AT wali key me save hoga - Profile wali DP se match karega
+            getSharedPreferences("AT", MODE_PRIVATE).edit().putString("dp", uri.toString()).apply()
+            Toast.makeText(this, "Profile Photo lag gayi!", Toast.LENGTH_SHORT).show()
+        }
     }
     private val pickStatus = registerForActivityResult(ActivityResultContracts.GetContent()) { uri: Uri? ->
-        if (uri != null) { getSharedPreferences("ATWorld", MODE_PRIVATE).edit().putString("myStatus", uri.toString()).apply(); Toast.makeText(this, "Status lag gaya! 24 ghante rahega", Toast.LENGTH_SHORT).show() }
+        if (uri != null) { getSharedPreferences("AT", MODE_PRIVATE).edit().putString("myStatus", uri.toString()).apply(); Toast.makeText(this, "Status lag gaya! 24 ghante rahega", Toast.LENGTH_SHORT).show() }
     }
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -50,10 +59,11 @@ class ChatActivity : AppCompatActivity() {
         etMessage = findViewById(R.id.etMessage)
         imgProfile = findViewById(R.id.imgProfile)
         tvStatus = findViewById(R.id.tvStatus)
-        val prefs = getSharedPreferences("ATWorld", MODE_PRIVATE)
+        val prefs = getSharedPreferences("AT", MODE_PRIVATE)
         findViewById<TextView>(R.id.tvName).text = intent.getStringExtra("name") ?: "Priya"
         tvStatus.text = "Online"
-        prefs.getString("profileUri", null)?.let { imgProfile.setImageURI(Uri.parse(it)) }
+        // FIX: Profile wali DP yaha bhi dikhegi
+        prefs.getString("dp", null)?.let { imgProfile.imageTintList = null; imgProfile.setImageURI(Uri.parse(it)) }
         chatLayout.setBackgroundColor(Color.parseColor(prefs.getString("bgColor", "#FFFFFF") ?: "#FFFFFF"))
 
         adapter = object : BaseAdapter() {
@@ -68,12 +78,18 @@ class ChatActivity : AppCompatActivity() {
         }
         rvMessages.adapter = adapter
         rvMessages.setOnItemLongClickListener { _, _, pos, _ ->
-            AlertDialog.Builder(this).setTitle("Delete karein?").setPositiveButton("Delete") { _, _ -> messages.removeAt(pos); adapter.notifyDataSetChanged() }.setNegativeButton("Cancel", null).show(); true
+            AlertDialog.Builder(this).setTitle(messages[pos]).setItems(arrayOf("Reply", "Copy", "Delete")) { _, w ->
+                when (w) {
+                    0 -> etMessage.setText("Reply: ${messages[pos]} \n")
+                    1 -> { val cm = getSystemService(Context.CLIPBOARD_SERVICE) as android.content.ClipboardManager; cm.setPrimaryClip(android.content.ClipData.newPlainText("msg", messages[pos])); Toast.makeText(this, "Copy ho gaya!", Toast.LENGTH_SHORT).show() }
+                    2 -> { messages.removeAt(pos); adapter.notifyDataSetChanged() }
+                }
+            }.show(); true
         }
 
         findViewById<Button>(R.id.btnSend).setOnClickListener {
             if (isBlocked) { Toast.makeText(this, "Blocked hai!", Toast.LENGTH_SHORT).show(); return@setOnClickListener }
-            val m = etMessage.text.toString(); if (m.isNotEmpty()) { messages.add("$m ✓✓"); adapter.notifyDataSetChanged(); etMessage.setText(""); showNotification("Naya Message: $m") }
+            val m = etMessage.text.toString(); if (m.isNotEmpty()) { messages.add("$m ✓✓ • ${timeNow()}"); adapter.notifyDataSetChanged(); etMessage.setText(""); showNotification("Naya Message: $m") }
         }
         listOf(R.id.emoji1 to "😂", R.id.emoji2 to "❤️", R.id.emoji3 to "🔥", R.id.emoji4 to "👍", R.id.emoji5 to "🙏").forEach { (id, em) -> findViewById<Button>(id).setOnClickListener { etMessage.append(em) } }
         imgProfile.setOnClickListener { pickProfile.launch("image/*") }
@@ -93,7 +109,7 @@ class ChatActivity : AppCompatActivity() {
                 } catch (e: Exception) { Toast.makeText(this, "Mic Error: ${e.message}", Toast.LENGTH_SHORT).show() }
             } else {
                 try { recorder?.stop(); recorder?.release() } catch (e: Exception) {}
-                isRecording = false; messages.add("🎤 Voice Message (Recorded) ✓✓"); adapter.notifyDataSetChanged(); Toast.makeText(this, "Voice bheja!", Toast.LENGTH_SHORT).show()
+                isRecording = false; messages.add("🎤 Voice Message ✓✓ • ${timeNow()}"); adapter.notifyDataSetChanged(); Toast.makeText(this, "Voice bheja!", Toast.LENGTH_SHORT).show()
             }
         }
         findViewById<Button>(R.id.btnSearch).setOnClickListener {
