@@ -10,11 +10,12 @@ class MainActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_main)
-        val names = listOf("Priya", "Adan", "Rahul", "Sneha", "AT AI 🤖", "👥 Group Chat", "📸 Status + Call")
+        val names = listOf("👤 My Profile", "Priya", "Adan", "Rahul", "Sneha", "AT AI 🤖", "👥 Group Chat", "📸 Status + Call")
         val rv = findViewById<RecyclerView>(R.id.rvChats)
         rv.layoutManager = LinearLayoutManager(this)
         rv.adapter = HomeAdapter(names) { name ->
             when (name) {
+                "👤 My Profile" -> startActivity(Intent(this, ProfileActivity::class.java))
                 "AT AI 🤖" -> startActivity(Intent(this, AiChatActivity::class.java))
                 "👥 Group Chat" -> startActivity(Intent(this, GroupActivity::class.java))
                 "📸 Status + Call" -> startActivity(Intent(this, StatusActivity::class.java))
