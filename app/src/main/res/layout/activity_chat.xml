@@ -36,12 +36,14 @@
     </LinearLayout>
 
     <!-- Chat Messages -->
-    <androidx.recyclerview.widget.RecyclerView
+    <ListView
         android:id="@+id/rvMessages"
         android:layout_width="match_parent"
         android:layout_height="0dp"
         android:layout_weight="1"
-        android:padding="8dp" />
+        android:padding="8dp"
+        android:divider="@android:color/transparent"
+        android:dividerHeight="8dp" />
 
     <!-- Neeche Message Box - WhatsApp Jaisa -->
     <LinearLayout
