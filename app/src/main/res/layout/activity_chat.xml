@@ -1,18 +1,73 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
-    android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical">
-    <LinearLayout android:layout_width="match_parent" android:layout_height="60dp" android:orientation="horizontal" android:gravity="center_vertical" android:padding="8dp" android:background="#FFFFFF">
-        <LinearLayout android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:orientation="vertical">
-            <TextView android:id="@+id/tvName" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Priya" android:textSize="20sp" android:textStyle="bold" />
-            <TextView android:id="@+id/tvOnline" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Online" android:textColor="#00C853" android:textSize="12sp" />
-        </LinearLayout>
-        <Button android:id="@+id/btnVoiceCall" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="CALL" />
-        <Button android:id="@+id/btnVideoCall" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="VIDEO" />
-        <Button android:id="@+id/btnCamera" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="CAM" />
+    android:id="@+id/chatLayout"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="#FFFFFF">
+
+    <!-- Upar Simple Bar -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="56dp"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:padding="8dp"
+        android:background="#FFFFFF">
+
+        <TextView
+            android:id="@+id/tvName"
+            android:layout_width="0dp"
+            android:layout_weight="1"
+            android:layout_height="wrap_content"
+            android:text="Priya"
+            android:textSize="18sp"
+            android:textStyle="bold"
+            android:textColor="#000000" />
+
+        <Button
+            android:id="@+id/btnColor"
+            android:layout_width="wrap_content"
+            android:layout_height="40dp"
+            android:text="🎨 Colour"
+            android:backgroundTint="#25D366"
+            android:textColor="#FFFFFF" />
+
     </LinearLayout>
-    <androidx.recyclerview.widget.RecyclerView android:id="@+id/rvMessages" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" />
-    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:padding="8dp">
-        <EditText android:id="@+id/etMessage" android:layout_width="0dp" android:layout_weight="1" android:layout_height="48dp" android:hint="Message likho..." />
-        <Button android:id="@+id/btnSend" android:layout_width="wrap_content" android:layout_height="48dp" android:text="SEND" />
+
+    <!-- Chat Messages -->
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/rvMessages"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:padding="8dp" />
+
+    <!-- Neeche Message Box - WhatsApp Jaisa -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:padding="8dp"
+        android:background="#FFFFFF">
+
+        <EditText
+            android:id="@+id/etMessage"
+            android:layout_width="0dp"
+            android:layout_weight="1"
+            android:layout_height="48dp"
+            android:hint="Message likho..."
+            android:background="@drawable/bg_input"
+            android:padding="12dp" />
+
+        <Button
+            android:id="@+id/btnSend"
+            android:layout_width="60dp"
+            android:layout_height="48dp"
+            android:layout_marginStart="8dp"
+            android:text="Send"
+            android:backgroundTint="#25D366"
+            android:textColor="#FFFFFF" />
+
     </LinearLayout>
 </LinearLayout>
