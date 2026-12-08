@@ -5,13 +5,11 @@ import android.os.Bundle
 import android.widget.*
 import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
-import androidx.recyclerview.widget.LinearLayoutManager
-import androidx.recyclerview.widget.RecyclerView
 
 class ChatActivity : AppCompatActivity() {
 
     private lateinit var chatLayout: LinearLayout
-    private lateinit var rvMessages: RecyclerView
+    private lateinit var rvMessages: ListView
     private lateinit var etMessage: EditText
     private lateinit var btnSend: Button
     private lateinit var btnColor: Button
@@ -48,7 +46,6 @@ class ChatActivity : AppCompatActivity() {
         chatLayout.setBackgroundColor(Color.parseColor(savedColor))
 
         adapter = ArrayAdapter(this, android.R.layout.simple_list_item_1, messages)
-        rvMessages.layoutManager = LinearLayoutManager(this)
         rvMessages.adapter = adapter
 
         btnSend.setOnClickListener {
@@ -56,7 +53,6 @@ class ChatActivity : AppCompatActivity() {
             if (msg.isNotEmpty()) {
                 messages.add(msg)
                 adapter.notifyDataSetChanged()
-                rvMessages.scrollToPosition(messages.size - 1)
                 etMessage.setText("")
             }
         }
