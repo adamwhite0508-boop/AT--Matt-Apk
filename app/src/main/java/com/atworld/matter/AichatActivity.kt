@@ -11,30 +11,23 @@ class AiChatActivity : AppCompatActivity() {
     private val messages = mutableListOf<String>()
     private lateinit var adapter: ArrayAdapter<String>
     private lateinit var prefs: android.content.SharedPreferences
-
     private fun saveHistory() {
         prefs.edit().putStringSet("ai_history", messages.toSet()).apply()
     }
-
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_ai_chat)
         prefs = getSharedPreferences("AT", MODE_PRIVATE)
-
-        // FIX: Purani History wapas lao
         val saved = prefs.getStringSet("ai_history", null)
         if (saved != null && saved.isNotEmpty()) {
             messages.addAll(saved)
         } else {
             messages.add("AT AI: Hi! Main AT AI hu 🤖 Kuch bhi pucho! • ${timeNow()}")
         }
-
         val lv = findViewById<ListView>(R.id.lvAiMessages)
         val et = findViewById<EditText>(R.id.etAiMessage)
         adapter = ArrayAdapter(this, android.R.layout.simple_list_item_1, messages)
         lv.adapter = adapter
-
-        // FIX: Long Press - Copy / Delete
         lv.setOnItemLongClickListener { _, _, pos, _ ->
             AlertDialog.Builder(this).setTitle(messages[pos]).setItems(arrayOf("Copy", "Delete")) { _, w ->
                 if (w == 0) {
@@ -47,7 +40,6 @@ class AiChatActivity : AppCompatActivity() {
             }.show()
             true
         }
-
         findViewById<Button>(R.id.btnAiSend).setOnClickListener {
             val qRaw = et.text.toString()
             val q = qRaw.lowercase()
@@ -72,14 +64,6 @@ class AiChatActivity : AppCompatActivity() {
                 }
                 messages.add("$reply • ${timeNow()}"); adapter.notifyDataSetChanged(); saveHistory(); et.setText("")
             }
-        }
-
-        // FIX: Clear History - Agar button hai to, nahi to List pe long press se bhi clear
-        findViewById<Button>(R.id.btnAiClear)?.setOnClickListener {
-            AlertDialog.Builder(this).setTitle("History Clear karein?").setPositiveButton("Clear") { _, _ ->
-                messages.clear(); messages.add("AT AI: Hi! Main AT AI hu 🤖 Kuch bhi pucho! • ${timeNow()}")
-                adapter.notifyDataSetChanged(); saveHistory()
-            }.setNegativeButton("Cancel", null).show()
         }
     }
 }
