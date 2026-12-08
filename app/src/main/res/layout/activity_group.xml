@@ -1,1 +1,14 @@
-
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="60dp" android:orientation="horizontal" android:gravity="center_vertical" android:padding="8dp" android:background="#25D366">
+        <TextView android:id="@+id/tvGroupName" android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:text="Group" android:textSize="18sp" android:textStyle="bold" android:textColor="#FFFFFF" />
+        <Button android:id="@+id/btnGroupCall" android:layout_width="48dp" android:layout_height="48dp" android:text="📞" />
+        <Button android:id="@+id/btnGroupVideo" android:layout_width="48dp" android:layout_height="48dp" android:text="📹" />
+    </LinearLayout>
+    <ListView android:id="@+id/lvGroupMessages" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" />
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:padding="8dp">
+        <EditText android:id="@+id/etGroupMessage" android:layout_width="0dp" android:layout_weight="1" android:layout_height="48dp" android:hint="Group me likho..." />
+        <Button android:id="@+id/btnGroupSend" android:layout_width="72dp" android:layout_height="48dp" android:text="SEND" android:backgroundTint="#25D366" android:textColor="#FFFFFF" />
+    </LinearLayout>
+</LinearLayout>
