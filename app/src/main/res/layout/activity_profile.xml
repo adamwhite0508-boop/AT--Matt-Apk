@@ -16,11 +16,21 @@
         android:layout_marginTop="40dp"/>
 
     <ImageView
+        android:id="@+id/ivDP"
         android:layout_width="100dp"
         android:layout_height="100dp"
         android:src="@android:drawable/ic_menu_gallery"
-        android:tint="#25D366"
+        android:tint="#250366"
         android:layout_marginTop="30dp"/>
+
+    <Button
+        android:id="@+id/btnDP"
+        android:layout_width="match_parent"
+        android:layout_height="50dp"
+        android:text="📸 DP LAGAO"
+        android:textColor="#FFFFFF"
+        android:backgroundTint="#25D366"
+        android:layout_marginTop="10dp"/>
 
     <EditText
         android:id="@+id/etName"
@@ -30,13 +40,20 @@
         android:textSize="18sp"
         android:layout_marginTop="30dp"/>
 
+    <Switch
+        android:id="@+id/switchDark"
+        android:layout_width="match_parent"
+        android:layout_height="50dp"
+        android:text="🌙 Dark Mode"
+        android:layout_marginTop="10dp"/>
+
     <Button
         android:id="@+id/btnDone"
         android:layout_width="match_parent"
         android:layout_height="50dp"
         android:text="Done"
         android:textColor="#FFFFFF"
-        android:backgroundTint="#25D366"
+        android:backgroundTint="#250366"
         android:layout_marginTop="30dp"/>
 
 </LinearLayout>
