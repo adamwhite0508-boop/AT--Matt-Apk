@@ -3,16 +3,20 @@
     <uses-permission android:name="android.permission.CAMERA" />
     <uses-permission android:name="android.permission.RECORD_AUDIO" />
     <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
     <application android:allowBackup="true" android:label="AT World" android:theme="@style/Theme.ATMatt">
-        <activity android:name="com.atworld.matter.WelcomeActivity" android:exported="true">
-            <intent-filter><action android:name="android.intent.action.MAIN" /><category android:name="android.intent.category.LAUNCHER" /></intent-filter>
+        <activity android:name="com.atworld.matter.LoginActivity" android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
         </activity>
-        <activity android:name="com.atworld.matter.LoginActivity" android:exported="false" />
+        <activity android:name="com.atworld.matter.WelcomeActivity" android:exported="false" />
         <activity android:name="com.atworld.matter.OtpActivity" android:exported="false" />
         <activity android:name="com.atworld.matter.ProfileActivity" android:exported="false" />
         <activity android:name="com.atworld.matter.MainActivity" android:exported="false" />
-        <activity android:name="com.atworld.matter.ChatActivity" android:exported="false" />
         <activity android:name="com.atworld.matter.CallActivity" android:exported="false" />
         <activity android:name="com.atworld.matter.VideoCallActivity" android:exported="false" />
+        <activity android:name="com.atworld.matter.ChatActivity" android:exported="false" />
     </application>
 </manifest>
