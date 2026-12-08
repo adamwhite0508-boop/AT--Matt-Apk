@@ -17,11 +17,12 @@
 
     <ImageView
         android:id="@+id/ivDP"
-        android:layout_width="100dp"
-        android:layout_height="100dp"
+        android:layout_width="120dp"
+        android:layout_height="120dp"
         android:src="@android:drawable/ic_menu_gallery"
         android:tint="#250366"
-        android:layout_marginTop="30dp"/>
+        android:layout_marginTop="30dp"
+        android:scaleType="centerCrop"/>
 
     <Button
         android:id="@+id/btnDP"
@@ -39,6 +40,14 @@
         android:hint="Enter your name"
         android:textSize="18sp"
         android:layout_marginTop="30dp"/>
+
+    <EditText
+        android:id="@+id/etBio"
+        android:layout_width="match_parent"
+        android:layout_height="50dp"
+        android:hint="Bio - Apne baare me likho..."
+        android:textSize="16sp"
+        android:layout_marginTop="10dp"/>
 
     <Switch
         android:id="@+id/switchDark"
