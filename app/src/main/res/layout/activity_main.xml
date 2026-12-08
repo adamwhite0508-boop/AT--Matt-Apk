@@ -3,4 +3,7 @@
     android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical">
     <TextView android:layout_width="match_parent" android:layout_height="60dp" android:text="AT World" android:textSize="24sp" android:textStyle="bold" android:gravity="center_vertical" android:paddingStart="16dp" android:background="#FFFFFF"/>
     <androidx.recyclerview.widget.RecyclerView android:id="@+id/rvChats" android:layout_width="match_parent" android:layout_height="match_parent"/>
+<Button android:id="@+id/btnGroup" android:layout_width="match_parent" android:layout_height="50dp" android:text="👥 GROUP CHAT" android:backgroundTint="#25D366" android:textColor="#FFFFFF" />
+<Button android:id="@+id/btnAi" android:layout_width="match_parent" android:layout_height="50dp" android:text="🤖 AT AI CHAT" android:backgroundTint="#7C4DFF" android:textColor="#FFFFFF" />
+<Button android:id="@+id/btnStatusMain" android:layout_width="match_parent" android:layout_height="50dp" android:text="📸 STATUS + CALL" android:backgroundTint="#FF9800" android:textColor="#FFFFFF" />
 </LinearLayout>
