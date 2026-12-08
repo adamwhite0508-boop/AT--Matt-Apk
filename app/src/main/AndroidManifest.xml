@@ -18,5 +18,8 @@
         <activity android:name="com.atworld.matter.CallActivity" android:exported="false" />
         <activity android:name="com.atworld.matter.VideoCallActivity" android:exported="false" />
         <activity android:name="com.atworld.matter.ChatActivity" android:exported="false" />
+        <activity android:name="com.atworld.matter.GroupActivity" android:exported="false" />
+        <activity android:name="com.atworld.matter.AiChatActivity" android:exported="false" />
+        <activity android:name="com.atworld.matter.StatusActivity" android:exported="false" />         
     </application>
 </manifest>
