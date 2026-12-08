@@ -6,7 +6,6 @@
     android:orientation="vertical"
     android:background="#FFFFFF">
 
-    <!-- Upar Bar - Profile + Online + Block + Search -->
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="60dp"
@@ -57,10 +56,14 @@
 
         <Button
             android:id="@+id/btnBlock"
-            android:layout_width="55dp"
+            android:layout_width="70dp"
             android:layout_height="40dp"
-            android:text="Block"
-            android:textSize="10sp"
+            android:text="BLOCK"
+            android:textSize="11sp"
+            android:maxLines="1"
+            android:singleLine="true"
+            android:paddingStart="2dp"
+            android:paddingEnd="2dp"
             android:backgroundTint="#FF5252"
             android:textColor="#FFFFFF" />
 
@@ -68,12 +71,14 @@
             android:id="@+id/btnColor"
             android:layout_width="wrap_content"
             android:layout_height="40dp"
-            android:text="🎨"
+            android:text="🎨 COLOUR"
+            android:textSize="11sp"
+            android:maxLines="1"
+            android:singleLine="true"
             android:backgroundTint="#25D366"
             android:textColor="#FFFFFF" />
     </LinearLayout>
 
-    <!-- Status Row -->
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="40dp"
@@ -101,7 +106,6 @@
         android:divider="@android:color/transparent"
         android:dividerHeight="8dp" />
 
-    <!-- Emoji Row -->
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="40dp"
@@ -116,7 +120,6 @@
         <Button android:id="@+id/emoji5" android:layout_width="40dp" android:layout_height="35dp" android:text="🙏" android:backgroundTint="#FFFFFF" />
     </LinearLayout>
 
-    <!-- Neeche Box -->
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
