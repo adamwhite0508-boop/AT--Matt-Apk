@@ -11,4 +11,6 @@
     <color name="teal_dark">#005A8A</color>
     <color name="light_grey">#F0F2F5</color>
     <color name="dark_grey">#667781</color>
+    <color name="ic_launcher_background">#0077B6</color>
+    <color name="ic_launcher_foreground">#FFFFFF</color> 
 </resources>
