@@ -1,10 +1,70 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
-    android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical">
-    <TextView android:layout_width="match_parent" android:layout_height="60dp" android:text="🤖 AT AI Chat" android:textSize="20sp" android:textStyle="bold" android:gravity="center" android:background="#7C4DFF" android:textColor="#FFFFFF" />
-    <ListView android:id="@+id/lvAiMessages" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" android:padding="8dp" />
-    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:padding="8dp">
-        <EditText android:id="@+id/etAiMessage" android:layout_width="0dp" android:layout_weight="1" android:layout_height="48dp" android:hint="AT AI se pucho..." />
-        <Button android:id="@+id/btnAiSend" android:layout_width="72dp" android:layout_height="48dp" android:text="SEND" android:backgroundTint="#7C4DFF" android:textColor="#FFFFFF" />
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:padding="12dp">
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="🤖 AT AI ULTRA - Duniya ka Sabse Smart AI!"
+        android:textSize="18sp"
+        android:textStyle="bold"
+        android:gravity="center"
+        android:padding="8dp" />
+
+    <ListView
+        android:id="@+id/lvAiMessages"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:dividerHeight="8dp" />
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal">
+
+        <EditText
+            android:id="@+id/etAiMessage"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:hint="Kuch bhi pucho... Joke, Story, GK..."
+            android:padding="10dp" />
+
+        <Button
+            android:id="@+id/btnAiSend"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Send" />
     </LinearLayout>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="center"
+        android:layout_marginTop="8dp">
+
+        <Button
+            android:id="@+id/btnAiVoice"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="🎙️ Voice" />
+
+        <Button
+            android:id="@+id/btnAiPhoto"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="📸 Photo" />
+
+        <Button
+            android:id="@+id/btnAiCamera"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="📷 Camera" />
+    </LinearLayout>
+
 </LinearLayout>
