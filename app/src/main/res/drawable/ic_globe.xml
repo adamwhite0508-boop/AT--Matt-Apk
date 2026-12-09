@@ -1,10 +1,42 @@
-<?xml version="1.0" encoding="utf-8"?>
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     android:width="200dp"
     android:height="200dp"
-    android:viewportWidth="24"
-    android:viewportHeight="24">
+    android:viewportWidth="100"
+    android:viewportHeight="100">
+
+    <!-- Bahar wala Circle - Patla Outline -->
     <path
-        android:fillColor="#0077B6"
-        android:pathData="M11.99,2C6.47,2 2,6.48 2,12s4.47,10 9.99,10C17.52,22 22,17.52 22,12S17.52,2 11.99,2zM6.93,8H3.98C4.94,6.35 6.47,5.07 8.31,4.44C7.71,5.55 7.25,6.75 6.93,8zM12,4.04C12.83,5.24 13.48,6.57 13.91,8H10.09C10.52,6.57 11.17,5.24 12,4.04zM4.26,14C4.1,13.36 4,12.69 4,12s0.1,-1.36 0.26,-2h3.38C7.56,10.66 7.5,11.32 7.5,12c0,0.68 0.06,1.34 0.14,2H4.26zM5.08,16h2.95C7.71,17.25 7.25,18.45 6.93,19.56C5.09,18.93 3.56,17.65 2.6,16H5.08zM8.03,16h7.94C15.89,17.43 15.83,18.77 15.75,20H8.25C8.17,18.77 8.11,17.43 8.03,16zM12,19.96C11.17,18.76 10.52,17.43 10.09,16h3.82C13.48,17.43 12.83,18.76 12,19.96zM14.34,14H9.66C9.57,13.34 9.5,12.68 9.5,12c0,-0.68 0.07,-1.35 0.16,-2h4.68C14.43,10.65 14.5,11.32 14.5,12c0,0.68 -0.07,1.34 -0.16,2zM15.75,4H8.25C8.33,5.23 8.39,6.57 8.47,8h7.06C15.61,6.57 15.67,5.23 15.75,4zM16.36,14c0.08,-0.66 0.14,-1.32 0.14,-2c0,-0.68 -0.06,-1.34 -0.14,-2h3.38C19.9,10.64 20,11.31 20,12s-0.1,1.36 -0.26,2h-3.38zM17.07,16h2.95C19.06,17.65 17.53,18.93 15.69,19.56C16.01,18.45 16.47,17.25 17.07,16zM19.74,8h-2.95C16.47,6.75 16.01,5.55 15.69,4.44C17.53,5.07 19.06,6.35 19.74,8z"/>
+        android:fillColor="#00000000"
+        android:strokeColor="#0B6CB8"
+        android:strokeWidth="2.5"
+        android:pathData="M50,5 A45,45 0 1,1 49.9,5 Z" />
+
+    <!-- Beech ki Vertical Line - Ellipse -->
+    <path
+        android:fillColor="#00000000"
+        android:strokeColor="#0B6CB8"
+        android:strokeWidth="2"
+        android:pathData="M50,5 C65,20 65,80 50,95 C35,80 35,20 50,5 Z" />
+
+    <!-- Beech ki Horizontal Line -->
+    <path
+        android:fillColor="#00000000"
+        android:strokeColor="#0B6CB8"
+        android:strokeWidth="2"
+        android:pathData="M5,50 L95,50" />
+
+    <!-- Upar wali Curve -->
+    <path
+        android:fillColor="#00000000"
+        android:strokeColor="#0B6CB8"
+        android:strokeWidth="2"
+        android:pathData="M15,30 C30,38 70,38 85,30" />
+
+    <!-- Neeche wali Curve -->
+    <path
+        android:fillColor="#00000000"
+        android:strokeColor="#0B6CB8"
+        android:strokeWidth="2"
+        android:pathData="M15,70 C30,62 70,62 85,70" />
+
 </vector>
