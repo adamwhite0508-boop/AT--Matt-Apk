@@ -27,7 +27,7 @@ class LoginActivity : AppCompatActivity() {
             val emailText = email.text.toString().trim()
             val passText = password.text.toString().trim()
             if (emailText.isEmpty() || passText.isEmpty()) {
-                Toast.makeText(this, "Email aur Password daalo", Toast.LENGTH_SHORT).show()
+                Toast.makeText(this, "Mobile / Email aur Password daalo", Toast.LENGTH_SHORT).show()
             } else {
                 startActivity(Intent(this, MainActivity::class.java))
                 finish()
