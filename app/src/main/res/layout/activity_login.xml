@@ -100,4 +100,4 @@
             android:layout_marginTop="18dp" />
 
     </LinearLayout>
-</Scroll
+</ScrollView>
