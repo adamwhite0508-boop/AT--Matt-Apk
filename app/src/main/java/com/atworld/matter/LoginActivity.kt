@@ -17,10 +17,20 @@ class LoginActivity : AppCompatActivity() {
         val password = findViewById<EditText>(R.id.password)
         val btnLogin = findViewById<Button>(R.id.btnLogin)
         val tvSkip = findViewById<TextView>(R.id.tvSkip)
+        val tvForgot = findViewById<TextView>(R.id.tvForgot)
 
         tvSkip.setOnClickListener {
             startActivity(Intent(this, MainActivity::class.java))
             finish()
+        }
+
+        tvForgot.setOnClickListener {
+            val emailText = email.text.toString().trim()
+            if (emailText.isEmpty()) {
+                Toast.makeText(this, "Pehle Mobile / Email daalo", Toast.LENGTH_SHORT).show()
+            } else {
+                Toast.makeText(this, "Password reset link $emailText par bhej diya!", Toast.LENGTH_LONG).show()
+            }
         }
 
         btnLogin.setOnClickListener {
