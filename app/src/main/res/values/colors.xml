@@ -7,4 +7,5 @@
     <color name="atMuted">#667781</color>
     <color name="atBorder">#D9D9D9</color>
     <color name="atWhite">#FFFFFF</color>
+    <color name="ic_launcher_background">#0077B6</color> 
 </resources>
