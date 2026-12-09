@@ -13,7 +13,7 @@ class MainActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_main)
 
-        val rv = findViewById<RecyclerView>(R.id.rvHome)
+        val rv = findViewById<RecyclerView>(R.id.rvChats)
         rv.layoutManager = LinearLayoutManager(this)
 
         val names = listOf(
