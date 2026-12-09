@@ -32,7 +32,7 @@ class MainActivity : AppCompatActivity() {
             try {
                 when {
                     name.contains("My Profile") -> startActivity(Intent(this, ProfileActivity::class.java))
-                    name.contains("AT AI") -> startActivity(Intent(this, AichatActivity::class.java))
+                    name.contains("AT AI") -> startActivity(Intent(this, AiChatActivity::class.java))
                     name.contains("Group") -> startActivity(Intent(this, GroupActivity::class.java))
                     name.contains("Status") -> startActivity(Intent(this, StatusActivity::class.java))
                     else -> {
@@ -50,7 +50,7 @@ class MainActivity : AppCompatActivity() {
             startActivity(Intent(this, GroupActivity::class.java))
         }
         findViewById<Button>(R.id.btnAi)?.setOnClickListener {
-            startActivity(Intent(this, AichatActivity::class.java))
+            startActivity(Intent(this, AiChatActivity::class.java))
         }
         findViewById<Button>(R.id.btnStatusMain)?.setOnClickListener {
             startActivity(Intent(this, StatusActivity::class.java))
