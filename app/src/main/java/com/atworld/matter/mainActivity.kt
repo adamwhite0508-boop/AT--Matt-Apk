@@ -1,31 +1,59 @@
-package com.atworld.matter
+package com.example.atapp
+
 import android.content.Intent
 import android.os.Bundle
 import android.widget.Button
+import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
-import androidx.appcompat.app.AppCompatDelegate
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
+
 class MainActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
-        val dark = getSharedPreferences("AT", MODE_PRIVATE).getBoolean("dark", false)
-        AppCompatDelegate.setDefaultNightMode(if (dark) AppCompatDelegate.MODE_NIGHT_YES else AppCompatDelegate.MODE_NIGHT_NO)
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_main)
-        val names = listOf("👤 My Profile", "Priya", "Adan", "Rahul", "Sneha", "AT AI 🤖", "👥 Group Chat", "📸 Status + Call")
-        val rv = findViewById<RecyclerView>(R.id.rvChats)
+
+        val rv = findViewById<RecyclerView>(R.id.rvHome)
         rv.layoutManager = LinearLayoutManager(this)
+
+        val names = listOf(
+            "👤 My Profile",
+            "Priya",
+            "Adan",
+            "Rahul",
+            "Sneha",
+            "AT AI 🤖",
+            "👥 Group Chat",
+            "📸 Status + Call"
+        )
+
         rv.adapter = HomeAdapter(names) { name ->
-            when (name) {
-                "👤 My Profile" -> startActivity(Intent(this, ProfileActivity::class.java))
-                "AT AI 🤖" -> startActivity(Intent(this, AiChatActivity::class.java))
-                "👥 Group Chat" -> startActivity(Intent(this, GroupActivity::class.java))
-                "📸 Status + Call" -> startActivity(Intent(this, StatusActivity::class.java))
-                else -> { val i = Intent(this, ChatActivity::class.java); i.putExtra("name", name); startActivity(i) }
+            Toast.makeText(this, "Clicked: $name", Toast.LENGTH_SHORT).show()
+            try {
+                when {
+                    name.contains("My Profile") -> startActivity(Intent(this, ProfileActivity::class.java))
+                    name.contains("AT AI") -> startActivity(Intent(this, AichatActivity::class.java))
+                    name.contains("Group") -> startActivity(Intent(this, GroupActivity::class.java))
+                    name.contains("Status") -> startActivity(Intent(this, StatusActivity::class.java))
+                    else -> {
+                        val i = Intent(this, ChatActivity::class.java)
+                        i.putExtra("name", name)
+                        startActivity(i)
+                    }
+                }
+            } catch (e: Exception) {
+                Toast.makeText(this, "Error: ${e.message}", Toast.LENGTH_LONG).show()
             }
         }
-        findViewById<Button>(R.id.btnGroup)?.setOnClickListener { startActivity(Intent(this, GroupActivity::class.java)) }
-        findViewById<Button>(R.id.btnAi)?.setOnClickListener { startActivity(Intent(this, AiChatActivity::class.java)) }
-        findViewById<Button>(R.id.btnStatusMain)?.setOnClickListener { startActivity(Intent(this, StatusActivity::class.java)) }
+
+        findViewById<Button>(R.id.btnGroup)?.setOnClickListener {
+            startActivity(Intent(this, GroupActivity::class.java))
+        }
+        findViewById<Button>(R.id.btnAi)?.setOnClickListener {
+            startActivity(Intent(this, AichatActivity::class.java))
+        }
+        findViewById<Button>(R.id.btnStatusMain)?.setOnClickListener {
+            startActivity(Intent(this, StatusActivity::class.java))
+        }
     }
 }
