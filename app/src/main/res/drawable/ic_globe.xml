@@ -1,42 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     android:width="200dp"
     android:height="200dp"
     android:viewportWidth="100"
     android:viewportHeight="100">
 
-    <!-- Bahar wala Circle - Patla Outline -->
-    <path
-        android:fillColor="#00000000"
-        android:strokeColor="#0B6CB8"
-        android:strokeWidth="2.5"
-        android:pathData="M50,5 A45,45 0 1,1 49.9,5 Z" />
-
-    <!-- Beech ki Vertical Line - Ellipse -->
-    <path
-        android:fillColor="#00000000"
-        android:strokeColor="#0B6CB8"
-        android:strokeWidth="2"
-        android:pathData="M50,5 C65,20 65,80 50,95 C35,80 35,20 50,5 Z" />
-
-    <!-- Beech ki Horizontal Line -->
-    <path
-        android:fillColor="#00000000"
-        android:strokeColor="#0B6CB8"
-        android:strokeWidth="2"
-        android:pathData="M5,50 L95,50" />
-
-    <!-- Upar wali Curve -->
-    <path
-        android:fillColor="#00000000"
-        android:strokeColor="#0B6CB8"
-        android:strokeWidth="2"
-        android:pathData="M15,30 C30,38 70,38 85,30" />
-
-    <!-- Neeche wali Curve -->
-    <path
-        android:fillColor="#00000000"
-        android:strokeColor="#0B6CB8"
-        android:strokeWidth="2"
-        android:pathData="M15,70 C30,62 70,62 85,70" />
-
-</vector>
+    <!-- DOTS WALA GLOBE - BLUE DOTS -->
+    <path android:fillColor="#0B6CB8" android:pathData="M50,8 a2,2 0 1,0 0.1,0 Z"/>
+    <path android:fillColor="#0B6CB8" android:pathData="M38,9 a2,2 0 1,0 0.1,0 Z"/>
+    <path android:fillColor="#0B6CB8" android:pathData="M62,9 a2,2 0 1,0 0.1,0 Z"/>
+    <path android:fillColor="#0B6CB8" android:pathData="M27,13 a2,2 0 1,0 0.1,0 Z"/>
+    <path android:fillColor="#0B6CB8" android:pathData="M73,13 a2,2 0 1,0 0.1,0 Z"/>
+    <path android:fillColor="#0B6CB8" android:pathData="M18,20 a2,2 0 1,0 0.1,0 Z"/>
+    <path android:fillColor="#0B6CB8" android:pathData="M82,20 a2,2 0 1,0 0.1,0 Z"/>
+    <path android:fillColor="#0B6CB8" android:pathData="M12,29 a2,2 0 1,0 0.1,0 Z"/>
+    <path android:fillColor="#0B6CB8" android:pathData="M88
