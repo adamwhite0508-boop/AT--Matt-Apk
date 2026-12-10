@@ -2,7 +2,11 @@ package com.atworld.matter
 
 import android.content.Intent
 import android.os.Bundle
+import android.view.LayoutInflater
+import android.view.View
+import android.view.ViewGroup
 import android.widget.Button
+import android.widget.TextView
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
 import androidx.recyclerview.widget.LinearLayoutManager
@@ -17,14 +21,14 @@ class MainActivity : AppCompatActivity() {
         rv.layoutManager = LinearLayoutManager(this)
 
         val names = listOf(
-            "👤 My Profile",
+            "My Profile",
             "Priya",
             "Adan",
             "Rahul",
             "Sneha",
-            "AT AI 🤖",
-            "👥 Group Chat",
-            "📸 Status + Call"
+            "AT AI",
+            "Group Chat",
+            "Status + Call"
         )
 
         rv.adapter = HomeAdapter(names) { name ->
@@ -56,4 +60,38 @@ class MainActivity : AppCompatActivity() {
             startActivity(Intent(this, StatusActivity::class.java))
         }
     }
+}
+
+// Adapter - Avatar wala
+class HomeAdapter(
+    private val names: List<String>,
+    private val onClick: (String) -> Unit
+) : RecyclerView.Adapter<HomeAdapter.Holder>() {
+
+    class Holder(v: View) : RecyclerView.ViewHolder(v) {
+        val tvAvatar: TextView = v.findViewById(R.id.tvAvatar)
+        val tvName: TextView = v.findViewById(R.id.tvName)
+        val tvSub: TextView = v.findViewById(R.id.tvSub)
+    }
+
+    override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): Holder {
+        val v = LayoutInflater.from(parent.context).inflate(R.layout.item_chat, parent, false)
+        return Holder(v)
+    }
+
+    override fun onBindViewHolder(h: Holder, pos: Int) {
+        val name = names[pos]
+        h.tvName.text = name
+        h.tvAvatar.text = name.firstOrNull()?.toString() ?: "A"
+        h.tvSub.text = when {
+            name.contains("My Profile") -> "View your profile"
+            name.contains("AT AI") -> "Ask anything..."
+            name.contains("Group") -> "Chat with everyone"
+            name.contains("Status") -> "Status & Calls"
+            else -> "Tap to chat"
+        }
+        h.itemView.setOnClickListener { onClick(name) }
+    }
+
+    override fun getItemCount() = names.size
 }
