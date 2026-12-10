@@ -21,12 +21,11 @@
             android:padding="8dp"
             android:layout_gravity="end" />
 
-        <ImageView
-            android:layout_width="230dp"
-            android:layout_height="230dp"
-            android:src="@drawable/ic_globe"
-            android:layout_gravity="center"
-            android:layout_marginTop="10dp" />
+        <com.example.atworldmatter.DottedGlobeView
+           android:layout_width="230dp"
+           android:layout_height="230dp"
+           android:layout_gravity="center"
+           android:layout_marginTop="10dp" />
 
         <LinearLayout
             android:layout_width="wrap_content"
