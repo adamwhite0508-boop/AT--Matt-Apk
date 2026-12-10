@@ -1,1 +1,63 @@
+package com.example.atworldmatter
 
+import android.content.Context
+import android.graphics.Canvas
+import android.graphics.Paint
+import android.util.AttributeSet
+import android.view.View
+import kotlin.math.*
+
+class DottedGlobeView @JvmOverloads constructor(
+    context: Context, attrs: AttributeSet? = null
+) : View(context, attrs) {
+
+    private val paint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+        color = 0xFF0B6CB8.toInt()
+    }
+    private val paintLight = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+        color = 0xFF5AA9D6.toInt()
+    }
+
+    override fun onDraw(canvas: Canvas) {
+        super.onDraw(canvas)
+        val cx = width / 2f
+        val cy = height / 2f
+        val R = min(width, height) / 2f * 0.95f
+
+        // 40 x 40 Grid me Dots
+        for (i in -20..20) {
+            for (j in -20..20) {
+                val x = cx + i * R / 20f
+                val y = cy + j * R / 20f
+                val dist = sqrt((x-cx)*(x-cx) + (y-cy)*(y-cy))
+                if (dist > R) continue
+
+                // Globe ka Shape - Kinare pe chhote dots
+                val edge = dist / R
+                val dotRadius = (R / 55f) * (1 - edge * 0.7f)
+
+                // Continent ka Area - Yahan Dots Bade + Ghane
+                val isContinent = isInContinent(i, j)
+                if (isContinent) {
+                    canvas.drawCircle(x, y, dotRadius * 1.8f, paint)
+                } else {
+                    // Samundar / Khali jagah - Chhote Halke Dots
+                    canvas.drawCircle(x, y, dotRadius * 0.6f, paintLight)
+                }
+            }
+        }
+    }
+
+    // Africa / Europe / Asia ka Rough Map
+    private fun isInContinent(i: Int, j: Int): Boolean {
+        // Europe
+        if (i in -4..6 && j in -10..-4) return true
+        // Africa - Beech me
+        if (i in -4..4 && j in -2..10) return true
+        // Asia - Right side
+        if (i in 5..16 && j in -10..2) return true
+        // America - Left side
+        if (i in -18..-12 && j in -8..8) return true
+        return false
+    }
+}
