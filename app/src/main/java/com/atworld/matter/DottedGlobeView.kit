@@ -2,6 +2,7 @@ package com.atworld.matter
 
 import android.content.Context
 import android.graphics.Canvas
+import android.graphics.Color
 import android.graphics.Paint
 import android.util.AttributeSet
 import android.view.View
@@ -12,36 +13,35 @@ class DottedGlobeView @JvmOverloads constructor(
 ) : View(context, attrs) {
 
     private val paint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
-        color = 0xFF0B6CB8.toInt()
+        color = Color.parseColor("#0B6CB8")
     }
     private val paintLight = Paint(Paint.ANTI_ALIAS_FLAG).apply {
-        color = 0xFF5AA9D6.toInt()
+        color = Color.parseColor("#5AA9D6")
     }
 
     override fun onDraw(canvas: Canvas) {
         super.onDraw(canvas)
-        val cx = width / 2f
-        val cy = height / 2f
-        val R = min(width, height) / 2f * 0.95f
-
-        for (i in -20..20) {
-            for (j in -20..20) {
-                val x = cx + i * R / 20f
-                val y = cy + j * R / 20f
-                val dist = sqrt((x-cx)*(x-cx) + (y-cy)*(y-cy))
-                if (dist > R) continue
-
-                val edge = dist / R
-                val dotRadius = (R / 55f) * (1 - edge * 0.7f)
-
-                val isContinent = isInContinent(i, j)
-                if (isContinent) {
-                    canvas.drawCircle(x, y, dotRadius * 1.8f, paint)
-                } else {
-                    canvas.drawCircle(x, y, dotRadius * 0.6f, paintLight)
+        try {
+            val cx = width / 2f
+            val cy = height / 2f
+            val R = min(width, height) / 2f * 0.95f
+            if (R <= 0) return
+            for (i in -20..20) {
+                for (j in -20..20) {
+                    val x = cx + i * R / 20f
+                    val y = cy + j * R / 20f
+                    val dist = sqrt((x-cx)*(x-cx) + (y-cy)*(y-cy))
+                    if (dist > R) continue
+                    val edge = dist / R
+                    val dotRadius = (R / 55f) * (1 - edge * 0.7f)
+                    if (isInContinent(i, j)) {
+                        canvas.drawCircle(x, y, dotRadius * 1.8f, paint)
+                    } else {
+                        canvas.drawCircle(x, y, dotRadius * 0.6f, paintLight)
+                    }
                 }
             }
-        }
+        } catch (e: Exception) { }
     }
 
     private fun isInContinent(i: Int, j: Int): Boolean {
