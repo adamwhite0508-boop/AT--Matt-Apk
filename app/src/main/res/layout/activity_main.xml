@@ -3,7 +3,7 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:orientation="vertical"
-    android:background="#FFFFFF">
+    android:background="#F0F2F5">
 
     <LinearLayout
         android:layout_width="match_parent"
@@ -13,12 +13,18 @@
         android:paddingStart="16dp"
         android:paddingEnd="16dp">
         <TextView
-            android:layout_width="wrap_content"
+            android:layout_width="0dp"
+            android:layout_weight="1"
             android:layout_height="wrap_content"
             android:text="AT World"
             android:textColor="#FFFFFF"
-            android:textSize="22sp"
+            android:textSize="24sp"
             android:textStyle="bold" />
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="🔍"
+            android:textSize="22sp" />
     </LinearLayout>
 
     <LinearLayout
@@ -26,33 +32,14 @@
         android:layout_height="wrap_content"
         android:orientation="horizontal"
         android:padding="12dp">
-        <Button
-            android:id="@+id/btnGroup"
-            android:layout_width="0dp"
-            android:layout_weight="1"
-            android:layout_height="48dp"
-            android:text="Group"
-            android:backgroundTint="#0B6CB8" />
-        <Button
-            android:id="@+id/btnAi"
-            android:layout_width="0dp"
-            android:layout_weight="1"
-            android:layout_height="48dp"
-            android:text="AT AI"
-            android:layout_marginStart="8dp"
-            android:backgroundTint="#5AA9D6" />
-        <Button
-            android:id="@+id/btnStatusMain"
-            android:layout_width="0dp"
-            android:layout_weight="1"
-            android:layout_height="48dp"
-            android:text="Status"
-            android:layout_marginStart="8dp"
-            android:backgroundTint="#0B6CB8" />
+        <Button android:id="@+id/btnGroup" android:layout_width="0dp" android:layout_weight="1" android:layout_height="48dp" android:text="GROUP" android:backgroundTint="#25D366" android:textColor="#FFFFFF" />
+        <Button android:id="@+id/btnAi" android:layout_width="0dp" android:layout_weight="1" android:layout_height="48dp" android:text="AT AI" android:layout_marginStart="8dp" android:backgroundTint="#7C4DFF" android:textColor="#FFFFFF" />
+        <Button android:id="@+id/btnStatusMain" android:layout_width="0dp" android:layout_weight="1" android:layout_height="48dp" android:text="STATUS" android:layout_marginStart="8dp" android:backgroundTint="#FF9800" android:textColor="#FFFFFF" />
     </LinearLayout>
 
     <androidx.recyclerview.widget.RecyclerView
         android:id="@+id/rvChats"
         android:layout_width="match_parent"
-        android:layout_height="match_parent" />
+        android:layout_height="0dp"
+        android:layout_weight="1" />
 </LinearLayout>
