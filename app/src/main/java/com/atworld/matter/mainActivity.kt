@@ -1,6 +1,8 @@
 package com.atworld.matter
 
 import android.content.Intent
+import android.graphics.Color
+import android.graphics.drawable.GradientDrawable
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
@@ -62,7 +64,7 @@ class MainActivity : AppCompatActivity() {
     }
 }
 
-// Adapter - Avatar wala
+// Adapter - Premium wala
 class HomeAdapter(
     private val names: List<String>,
     private val onClick: (String) -> Unit
@@ -72,7 +74,13 @@ class HomeAdapter(
         val tvAvatar: TextView = v.findViewById(R.id.tvAvatar)
         val tvName: TextView = v.findViewById(R.id.tvName)
         val tvSub: TextView = v.findViewById(R.id.tvSub)
+        val tvTime: TextView? = v.findViewById(R.id.tvTime)
     }
+
+    // Har Avatar ka Alag Color
+    private val colors = listOf("#25D366","#7C4DFF","#FF9800","#E91E63","#009688","#3F51B5","#0B6CB8","#FF5722")
+    private val times = listOf("Now","10:45","09:30","Yesterday","11:20","Now","08:15","07:00")
+    private val msgs = listOf("View your profile","Hey! kya kar rahe ho?","Ok bhai done 👍","Kal milte hai","Hii 😊","Ask anything...","Chat with everyone","Status & Calls")
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): Holder {
         val v = LayoutInflater.from(parent.context).inflate(R.layout.item_chat, parent, false)
@@ -83,13 +91,15 @@ class HomeAdapter(
         val name = names[pos]
         h.tvName.text = name
         h.tvAvatar.text = name.firstOrNull()?.toString() ?: "A"
-        h.tvSub.text = when {
-            name.contains("My Profile") -> "View your profile"
-            name.contains("AT AI") -> "Ask anything..."
-            name.contains("Group") -> "Chat with everyone"
-            name.contains("Status") -> "Status & Calls"
-            else -> "Tap to chat"
-        }
+        h.tvSub.text = msgs.getOrElse(pos) { "Tap to chat" }
+        h.tvTime?.text = times.getOrElse(pos) { "Now" }
+
+        // Gol Avatar + Color
+        val bg = GradientDrawable()
+        bg.shape = GradientDrawable.OVAL
+        bg.setColor(Color.parseColor(colors[pos % colors.size]))
+        h.tvAvatar.background = bg
+
         h.itemView.setOnClickListener { onClick(name) }
     }
 
