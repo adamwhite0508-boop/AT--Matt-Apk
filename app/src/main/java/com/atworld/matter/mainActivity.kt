@@ -10,6 +10,7 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.EditText
+import android.widget.PopupMenu
 import android.widget.TextView
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
@@ -26,7 +27,6 @@ class MainActivity : AppCompatActivity() {
 
         val names = listOf(
             "★ AT AI",
-            "My Profile",
             "Priya",
             "Adan",
             "Rahul",
@@ -36,10 +36,8 @@ class MainActivity : AppCompatActivity() {
         )
 
         val adapter = HomeAdapter(names) { name ->
-            Toast.makeText(this, "Clicked: $name", Toast.LENGTH_SHORT).show()
             try {
                 when {
-                    name.contains("My Profile") -> startActivity(Intent(this, ProfileActivity::class.java))
                     name.contains("AT AI") -> startActivity(Intent(this, AiChatActivity::class.java))
                     name.contains("Group") -> startActivity(Intent(this, GroupActivity::class.java))
                     name.contains("Status") -> startActivity(Intent(this, StatusActivity::class.java))
@@ -65,6 +63,28 @@ class MainActivity : AppCompatActivity() {
                 etSearch.visibility = View.VISIBLE
                 etSearch.requestFocus()
             }
+        }
+
+        findViewById<TextView>(R.id.btnMenu)?.setOnClickListener { view ->
+            val menu = PopupMenu(this, view)
+            menu.menu.add("👤 My Profile")
+            menu.menu.add("👥 Group Chat")
+            menu.menu.add("📞 Status + Call")
+            menu.menu.add("⚙️ Settings")
+            menu.setOnMenuItemClickListener { item ->
+                try {
+                    when {
+                        item.title.contains("Profile") -> startActivity(Intent(this, ProfileActivity::class.java))
+                        item.title.contains("Group") -> startActivity(Intent(this, GroupActivity::class.java))
+                        item.title.contains("Status") -> startActivity(Intent(this, StatusActivity::class.java))
+                        else -> startActivity(Intent(this, SettingsActivity::class.java))
+                    }
+                } catch (e: Exception) {
+                    Toast.makeText(this, "Error: ${e.message}", Toast.LENGTH_LONG).show()
+                }
+                true
+            }
+            menu.show()
         }
 
         etSearch.addTextChangedListener(object : TextWatcher {
@@ -95,17 +115,17 @@ class HomeAdapter(
     }
 
     private val colors = mapOf(
-        "★ AT AI" to "#7C4DFF", "My Profile" to "#25D366", "Priya" to "#E91E63",
+        "★ AT AI" to "#7C4DFF", "Priya" to "#E91E63",
         "Adan" to "#FF9800", "Rahul" to "#009688", "Sneha" to "#3F51B5",
         "Group Chat" to "#0B6CB8", "Status + Call" to "#FF5722"
     )
     private val times = mapOf(
-        "★ AT AI" to "Now", "My Profile" to "Now", "Priya" to "10:45",
+        "★ AT AI" to "Now", "Priya" to "10:45",
         "Adan" to "09:30", "Rahul" to "Yesterday", "Sneha" to "11:20",
         "Group Chat" to "08:15", "Status + Call" to "07:00"
     )
     private val msgs = mapOf(
-        "★ AT AI" to "Ask anything...", "My Profile" to "View your profile",
+        "★ AT AI" to "Ask anything...",
         "Priya" to "Hey! kya kar rahe ho?", "Adan" to "Ok bhai done 👍",
         "Rahul" to "Kal milte hai", "Sneha" to "Hii 😊",
         "Group Chat" to "Chat with everyone", "Status + Call" to "Status & Calls"
