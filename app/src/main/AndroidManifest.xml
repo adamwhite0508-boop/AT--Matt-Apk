@@ -28,6 +28,7 @@
         <activity android:name="com.atworld.matter.GroupActivity" android:exported="false" />
         <activity android:name="com.atworld.matter.AiChatActivity" android:exported="false" />
         <activity android:name="com.atworld.matter.StatusActivity" android:exported="false" />
-        <activity android:name=".NotificationsActivity" android:exported="false" /> 
+        <activity android:name=".NotificationsActivity" android:exported="false" />
+        <activity android:name=".SettingsActivity" android:exported="false" />
     </application>
 </manifest>
