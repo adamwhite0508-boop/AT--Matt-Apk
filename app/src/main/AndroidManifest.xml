@@ -30,5 +30,6 @@
         <activity android:name="com.atworld.matter.StatusActivity" android:exported="false" />
         <activity android:name=".NotificationsActivity" android:exported="false" />
         <activity android:name=".SettingsActivity" android:exported="false" />
+        <activity android:name=".AccountActivity" android:exported="false" />
     </application>
 </manifest>
