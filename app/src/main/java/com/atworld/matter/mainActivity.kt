@@ -74,9 +74,9 @@ class MainActivity : AppCompatActivity() {
             menu.setOnMenuItemClickListener { item ->
                 try {
                     when {
-                        item.title.contains("Profile") -> startActivity(Intent(this, ProfileActivity::class.java))
-                        item.title.contains("Group") -> startActivity(Intent(this, GroupActivity::class.java))
-                        item.title.contains("Status") -> startActivity(Intent(this, StatusActivity::class.java))
+                        item.title?.contains("Profile") == true -> startActivity(Intent(this, ProfileActivity::class.java))
+                        item.title?.contains("Group") == true -> startActivity(Intent(this, GroupActivity::class.java))
+                        item.title?.contains("Status") == true -> startActivity(Intent(this, StatusActivity::class.java))
                         else -> startActivity(Intent(this, SettingsActivity::class.java))
                     }
                 } catch (e: Exception) {
