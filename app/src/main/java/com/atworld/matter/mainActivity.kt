@@ -4,10 +4,12 @@ import android.content.Intent
 import android.graphics.Color
 import android.graphics.drawable.GradientDrawable
 import android.os.Bundle
+import android.text.Editable
+import android.text.TextWatcher
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
-import android.widget.Button
+import android.widget.EditText
 import android.widget.TextView
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
@@ -23,17 +25,17 @@ class MainActivity : AppCompatActivity() {
         rv.layoutManager = LinearLayoutManager(this)
 
         val names = listOf(
+            "★ AT AI",
             "My Profile",
             "Priya",
             "Adan",
             "Rahul",
             "Sneha",
-            "AT AI",
             "Group Chat",
             "Status + Call"
         )
 
-        rv.adapter = HomeAdapter(names) { name ->
+        val adapter = HomeAdapter(names) { name ->
             Toast.makeText(this, "Clicked: $name", Toast.LENGTH_SHORT).show()
             try {
                 when {
@@ -51,24 +53,39 @@ class MainActivity : AppCompatActivity() {
                 Toast.makeText(this, "Error: ${e.message}", Toast.LENGTH_LONG).show()
             }
         }
+        rv.adapter = adapter
 
-        findViewById<Button>(R.id.btnGroup)?.setOnClickListener {
-            startActivity(Intent(this, GroupActivity::class.java))
+        val etSearch = findViewById<EditText>(R.id.etSearch)
+        findViewById<TextView>(R.id.btnSearch)?.setOnClickListener {
+            if (etSearch.visibility == View.VISIBLE) {
+                etSearch.visibility = View.GONE
+                etSearch.setText("")
+                adapter.filter("")
+            } else {
+                etSearch.visibility = View.VISIBLE
+                etSearch.requestFocus()
+            }
         }
-        findViewById<Button>(R.id.btnAi)?.setOnClickListener {
-            startActivity(Intent(this, AiChatActivity::class.java))
-        }
-        findViewById<Button>(R.id.btnStatusMain)?.setOnClickListener {
-            startActivity(Intent(this, StatusActivity::class.java))
-        }
+
+        etSearch.addTextChangedListener(object : TextWatcher {
+            override fun afterTextChanged(s: Editable?) { adapter.filter(s.toString()) }
+            override fun beforeTextChanged(s: CharSequence?, start: Int, count: Int, after: Int) {}
+            override fun onTextChanged(s: CharSequence?, start: Int, before: Int, count: Int) {}
+        })
     }
 }
 
-// Adapter - Premium wala
 class HomeAdapter(
-    private val names: List<String>,
+    private val allNames: List<String>,
     private val onClick: (String) -> Unit
 ) : RecyclerView.Adapter<HomeAdapter.Holder>() {
+
+    private var names: List<String> = allNames
+
+    fun filter(q: String) {
+        names = if (q.isBlank()) allNames else allNames.filter { it.contains(q, true) }
+        notifyDataSetChanged()
+    }
 
     class Holder(v: View) : RecyclerView.ViewHolder(v) {
         val tvAvatar: TextView = v.findViewById(R.id.tvAvatar)
@@ -77,10 +94,22 @@ class HomeAdapter(
         val tvTime: TextView? = v.findViewById(R.id.tvTime)
     }
 
-    // Har Avatar ka Alag Color
-    private val colors = listOf("#25D366","#7C4DFF","#FF9800","#E91E63","#009688","#3F51B5","#0B6CB8","#FF5722")
-    private val times = listOf("Now","10:45","09:30","Yesterday","11:20","Now","08:15","07:00")
-    private val msgs = listOf("View your profile","Hey! kya kar rahe ho?","Ok bhai done 👍","Kal milte hai","Hii 😊","Ask anything...","Chat with everyone","Status & Calls")
+    private val colors = mapOf(
+        "★ AT AI" to "#7C4DFF", "My Profile" to "#25D366", "Priya" to "#E91E63",
+        "Adan" to "#FF9800", "Rahul" to "#009688", "Sneha" to "#3F51B5",
+        "Group Chat" to "#0B6CB8", "Status + Call" to "#FF5722"
+    )
+    private val times = mapOf(
+        "★ AT AI" to "Now", "My Profile" to "Now", "Priya" to "10:45",
+        "Adan" to "09:30", "Rahul" to "Yesterday", "Sneha" to "11:20",
+        "Group Chat" to "08:15", "Status + Call" to "07:00"
+    )
+    private val msgs = mapOf(
+        "★ AT AI" to "Ask anything...", "My Profile" to "View your profile",
+        "Priya" to "Hey! kya kar rahe ho?", "Adan" to "Ok bhai done 👍",
+        "Rahul" to "Kal milte hai", "Sneha" to "Hii 😊",
+        "Group Chat" to "Chat with everyone", "Status + Call" to "Status & Calls"
+    )
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): Holder {
         val v = LayoutInflater.from(parent.context).inflate(R.layout.item_chat, parent, false)
@@ -90,16 +119,13 @@ class HomeAdapter(
     override fun onBindViewHolder(h: Holder, pos: Int) {
         val name = names[pos]
         h.tvName.text = name
-        h.tvAvatar.text = name.firstOrNull()?.toString() ?: "A"
-        h.tvSub.text = msgs.getOrElse(pos) { "Tap to chat" }
-        h.tvTime?.text = times.getOrElse(pos) { "Now" }
-
-        // Gol Avatar + Color
+        h.tvAvatar.text = if (name.contains("AT AI")) "🤖" else name.firstOrNull()?.toString() ?: "A"
+        h.tvSub.text = msgs[name] ?: "Tap to chat"
+        h.tvTime?.text = times[name] ?: "Now"
         val bg = GradientDrawable()
         bg.shape = GradientDrawable.OVAL
-        bg.setColor(Color.parseColor(colors[pos % colors.size]))
+        bg.setColor(Color.parseColor(colors[name] ?: "#0B6CB8"))
         h.tvAvatar.background = bg
-
         h.itemView.setOnClickListener { onClick(name) }
     }
 
